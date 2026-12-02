@@ -231,3 +231,28 @@ export const Phone: React.FC<PhoneProps> = ({
 export const Logo: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => (
   <img src={staticFile("logo.png")} style={{ width: size, height: size * 0.983, objectFit: "contain", ...style }} />
 );
+
+/** Extruded 3D ribbon logo: stacked depth slices behind the face give it real thickness when it turns. */
+export const Logo3D: React.FC<{ size: number; ry: number; rx?: number; rz?: number; glow?: number }> = ({ size, ry, rx = 0, rz = 0, glow = 1 }) => {
+  const depth = size * 0.07;
+  const N = 14;
+  return (
+    <div style={{ width: size, height: size, perspective: size * 4 }}>
+      <div style={{ position: "relative", width: size, height: size, transformStyle: "preserve-3d", transform: `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` }}>
+        {Array.from({ length: N }).map((_, i) => (
+          <img
+            key={i}
+            src={staticFile("logo.png")}
+            style={{
+              position: "absolute", inset: 0, width: size, height: size, objectFit: "contain",
+              transform: `translateZ(${-(i / (N - 1)) * depth}px)`,
+              filter: i === 0 ? `drop-shadow(0 ${size * 0.06}px ${size * 0.1}px rgba(76,15,214,${0.35 * glow}))` : `brightness(${0.55 - i * 0.015}) saturate(1.2)`,
+            }}
+          />
+        ))}
+        <img src={staticFile("logo.png")} style={{ position: "absolute", inset: 0, width: size, height: size, objectFit: "contain", transform: "translateZ(0.5px)",
+          WebkitMaskImage: `linear-gradient(${110 + ry * 0.8}deg, transparent 35%, black 50%, transparent 65%)`, maskImage: `linear-gradient(${110 + ry * 0.8}deg, transparent 35%, black 50%, transparent 65%)`, filter: "brightness(1.8) saturate(0.6)", opacity: 0.55 }} />
+      </div>
+    </div>
+  );
+};

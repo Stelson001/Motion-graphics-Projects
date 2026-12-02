@@ -5,7 +5,7 @@ import { Chip, Flag, Icon } from "../components/Bits";
 import { Headline } from "../components/Type";
 import { Logo } from "../components/Phone";
 import { HEAD } from "../lib/fonts";
-import { ARRIVE, BRAND, GLIDE, LEAVE, mix, pop, prog, s } from "../lib/motion";
+import { ARRIVE, BRAND, GLIDE, LEAVE, pop, prog, s } from "../lib/motion";
 import { ORDER } from "../ui/ui";
 
 /**
@@ -35,24 +35,14 @@ export const Opening: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / 30;
 
-  // ---------- video frame → pill → card geometry ----------
+  // ---------- video frame (exits), then the one-account card ----------
   const inP = prog(f, 0, 0.8, ARRIVE);
-  const morph = prog(f, 6.95, 7.6, GLIDE); // frame -> pill
-  const grow = prog(f, 9.55, 10.25, GLIDE); // pill -> card
-  const pull = prog(f, 13.15, 13.75, GLIDE); // card collapses for the turn
-  const W = mix(morph, 900, 660) + grow * (780 - 660);
-  const H = mix(morph, 1040, 150) + grow * (480 - 150);
-  const cx = 540;
-  const cy = mix(morph, 1080, 1010) + grow * (1100 - 1010);
-  const R = mix(morph, 64, 75) + grow * (44 - 75);
-  const cardScale = (0.88 + 0.12 * inP) * (1 - pull * 0.75);
+  const frameOut = prog(f, 6.95, 7.45, LEAVE);
   const gray = prog(f, 6.55, 6.9, ARRIVE);
-  const vidO = 1 - prog(f, 7.0, 7.35, ARRIVE);
   const pushIn = 1.08 + 0.12 * prog(f, 0, 7, (x) => x);
-
-  // card contents
-  const pillTxt = prog(f, 7.35, 7.8) * (1 - prog(f, 9.5, 9.7, LEAVE));
-  const cardTxt = prog(f, 10.0, 10.6);
+  const cardIn = prog(f, 9.6, 10.35, ARRIVE);
+  const pull = prog(f, 13.15, 13.75, GLIDE);
+  const cardFloat = Math.sin(t * 1.4) * 8;
 
   // flags burst
   const flagsOut = (i: number) => pop(f, 11.35 + i * 0.09, 0.7);
@@ -60,21 +50,15 @@ export const Opening: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      {/* ---------- headlines ---------- */}
-      <Headline y={150} at={0.95} out={1.75} wordTimes={[0.72, 0.94, 1.2, 1.72]}
-        lines={[{ text: "Tired of", size: 76, weight: 700, color: BRAND.mute }, { text: "transfer *delays?*", size: 116 }]} />
-      <Headline y={150} at={1.85} out={3.55} wordTimes={[1.89, 2.75, 3.12]}
-        lines={[{ text: "*Complicated*", size: 116 }, { text: "banking processes", size: 84, weight: 700 }]} />
-      <Headline y={150} at={3.8} out={5.3} wordTimes={[3.84, 4.69, 5.13]}
-        lines={[{ text: "Juggling", size: 76, weight: 700, color: BRAND.mute }, { text: "*multiple* *accounts*", size: 100 }]} />
+      {/* ---------- emphasis text only ---------- */}
       <Headline y={150} at={5.4} out={6.95} wordTimes={[5.43, 5.61, 5.92, 6.02, 6.22]}
-        lines={[{ text: "Just to move", size: 76, weight: 700, color: BRAND.mute }, { text: "your *money?*", size: 124 }]} />
-      <Headline y={360} x={0} width={1080} align="center" at={7.25} out={9.45} wordTimes={[7.25, 7.49, 7.59, 7.87, 7.97, 8.2, 8.46, 8.56, 8.83, 9.13]}
-        lines={[{ text: "What if there's a", size: 76, weight: 700, color: BRAND.mute }, { text: "*better* *way*", size: 150 }, { text: "to manage your money?", size: 64, weight: 700, color: BRAND.mute }]} />
-      <Headline y={250} x={0} width={1080} align="center" at={9.79} out={11.2} wordTimes={[9.79, 10.03, 10.13, 10.49]}
-        lines={[{ text: "What if", size: 76, weight: 700, color: BRAND.mute }, { text: "*one* *account*", size: 140 }]} />
-      <Headline y={250} x={0} width={1080} align="center" at={11.3} out={13.1} wordTimes={[11.39, 11.68, 12.09, 12.19, 12.57]}
-        lines={[{ text: "access to", size: 76, weight: 700, color: BRAND.mute }, { text: "*six* different", size: 128 }, { text: "currencies?", size: 128 }]} />
+        lines={[{ text: "Just to move", size: 72, weight: 700, color: BRAND.mute }, { text: "your *money?*", size: 124 }]} />
+      <Headline y={760} x={0} width={1080} align="center" at={7.45} out={9.45} wordTimes={[7.55, 7.97, 8.2, 8.46, 8.56, 8.83, 9.13]}
+        lines={[{ text: "A *better* *way*", size: 150 }, { text: "to manage your money", size: 68, weight: 700, color: BRAND.mute }]} />
+      <Headline y={440} x={0} width={1080} align="center" at={10.13} out={11.2} wordTimes={[10.13, 10.49]}
+        lines={[{ text: "*One* account", size: 132 }]} />
+      <Headline y={440} x={0} width={1080} align="center" at={12.09} out={13.1} wordTimes={[12.09, 12.57]}
+        lines={[{ text: "*Six* currencies", size: 132 }]} />
 
       {/* ---------- behind-card: app tiles juggling ---------- */}
       {APPS.map((a, i) => {
@@ -94,67 +78,59 @@ export const Opening: React.FC = () => {
         );
       })}
 
-      {/* ---------- the morphing frame ---------- */}
-      <div style={{
-        position: "absolute", left: cx - W / 2, top: cy - H / 2, width: W, height: H, borderRadius: R,
-        overflow: "hidden", scale: String(cardScale), opacity: Math.min(1, inP * 2) * (1 - prog(f, 13.6, 13.8)),
-        transform: `perspective(2000px) rotateX(${(1 - inP) * 16}deg)`,
-        filter: `blur(${(1 - inP) * 18}px)`,
-        boxShadow: `0 ${40 - morph * 10}px ${90 - morph * 30}px rgba(60,20,140,${0.28 - morph * 0.05}), 0 0 0 ${8 - morph * 6}px rgba(255,255,255,0.9)`,
-        background: "linear-gradient(135deg,#6A2AE6 0%,#5B21D6 50%,#4A0FD0 100%)",
-        zIndex: 2,
-      }}>
-        {vidO > 0 ? (
-          <div style={{ position: "absolute", inset: 0, opacity: vidO }}>
-            <Sequence durationInFrames={s(7.6)} layout="none">
-              <Video src={staticFile("woman.mp4")} muted style={{
-                position: "absolute", width: 1850, height: 1040, left: -620 + morph * 120, top: 0, objectFit: "cover",
-                scale: String(pushIn), filter: `grayscale(${gray}) contrast(${1.05 - gray * 0.05}) brightness(${1 - gray * 0.12})`,
-              }} />
-            </Sequence>
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(26,11,61,0) 55%,rgba(26,11,61,0.35))" }} />
-          </div>
-        ) : null}
-        {/* prompt pill content */}
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 26px", gap: 22, opacity: pillTxt }}>
-          <span style={{ width: 98, height: 98, borderRadius: "50%", background: "rgba(255,255,255,0.18)", display: "grid", placeItems: "center" }}>
-            <Icon n="sparkles" size={50} color="#fff" sw={2} />
-          </span>
-          <span style={{ fontFamily: HEAD, fontSize: 44, fontWeight: 700, color: "#fff", flex: 1, letterSpacing: "-0.01em" }}>
-            {"A better way to move money".slice(0, Math.floor(prog(f, 7.6, 8.9, (x) => x) * 26))}
-          </span>
-          <span style={{ width: 82, height: 82, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center" }}>
-            <Icon n="arrow-up-right" size={40} color={BRAND.purple} sw={2.6} />
-          </span>
+      {/* ---------- footage frame ---------- */}
+      {frameOut < 1 ? (
+        <div style={{
+          position: "absolute", left: 90, top: 560, width: 900, height: 1040, borderRadius: 64, overflow: "hidden",
+          scale: String((0.88 + 0.12 * inP) * (1 - 0.12 * frameOut)), opacity: Math.min(1, inP * 2) * (1 - frameOut),
+          transform: `perspective(2000px) rotateX(${(1 - inP) * 16}deg)`,
+          filter: `blur(${(1 - inP) * 18 + frameOut * 18}px)`,
+          boxShadow: "0 40px 90px rgba(60,20,140,0.28), 0 0 0 8px rgba(255,255,255,0.9)", zIndex: 2, background: "#ddd",
+        }}>
+          <Sequence durationInFrames={s(7.6)} layout="none">
+            <Video src={staticFile("woman.mp4")} muted style={{
+              position: "absolute", width: 1850, height: 1040, left: -620, top: 0, objectFit: "cover",
+              scale: String(pushIn), filter: `grayscale(${gray}) contrast(${1.05 - gray * 0.05}) brightness(${1 - gray * 0.12})`,
+            }} />
+          </Sequence>
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(26,11,61,0) 55%,rgba(26,11,61,0.35))" }} />
         </div>
-        {/* one-account card content */}
-        <div style={{ position: "absolute", inset: 0, padding: 44, opacity: cardTxt, color: "#fff", fontFamily: HEAD }}>
-          <div style={{ position: "absolute", width: 420, height: 420, borderRadius: "50%", background: "rgba(255,255,255,0.08)", right: -120, top: -170 }} />
-          <div style={{ position: "absolute", width: 260, height: 260, borderRadius: "50%", background: "rgba(255,140,40,0.18)", left: -80, bottom: -150, filter: "blur(10px)" }} />
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <Logo size={74} />
-            <span style={{ fontSize: 40, fontWeight: 800 }}>Lazervault</span>
-            <span style={{ marginLeft: "auto", fontSize: 26, fontWeight: 600, padding: "8px 18px", borderRadius: 30, background: "rgba(255,255,255,0.18)" }}>Personal</span>
-          </div>
-          <div style={{ fontSize: 30, opacity: 0.75, marginTop: 70, fontWeight: 600 }}>One account</div>
-          <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: "-0.03em", marginTop: 4 }}>Chidinma O.</div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 34, fontSize: 32, opacity: 0.85, fontWeight: 600 }}>
-            <span>•••• 4721</span><span>6 currencies</span>
+      ) : null}
+
+      {/* ---------- the one-account card ---------- */}
+      {cardIn > 0 ? (
+        <div style={{ position: "absolute", left: 540 - 300, top: 1100 - 185 + cardFloat, width: 600, height: 370, perspective: 1800, zIndex: 2,
+          opacity: Math.min(1, cardIn * 2) * (1 - prog(f, 13.6, 13.8)), scale: String(1 - pull * 0.75) }}>
+          <div style={{ position: "absolute", inset: 0, borderRadius: 40, overflow: "hidden", color: "#fff", fontFamily: HEAD, padding: 34,
+            background: "linear-gradient(135deg,#6A2AE6 0%,#5B21D6 50%,#4A0FD0 100%)", boxShadow: "0 40px 80px rgba(76,15,214,0.35)",
+            transform: `rotateX(${(1 - cardIn) * 28}deg) scale(${0.7 + 0.3 * cardIn})`, filter: `blur(${(1 - cardIn) * 16}px)` }}>
+            <div style={{ position: "absolute", width: 320, height: 320, borderRadius: "50%", background: "rgba(255,255,255,0.08)", right: -90, top: -130 }} />
+            <div style={{ position: "absolute", width: 200, height: 200, borderRadius: "50%", background: "rgba(255,140,40,0.18)", left: -60, bottom: -110, filter: "blur(10px)" }} />
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <Logo size={58} />
+              <span style={{ fontSize: 32, fontWeight: 800 }}>Lazervault</span>
+              <span style={{ marginLeft: "auto", fontSize: 22, fontWeight: 600, padding: "6px 14px", borderRadius: 24, background: "rgba(255,255,255,0.18)" }}>Personal</span>
+            </div>
+            <div style={{ fontSize: 24, opacity: 0.75, marginTop: 52, fontWeight: 600 }}>One account</div>
+            <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: "-0.03em", marginTop: 2 }}>Chidinma O.</div>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 26, fontSize: 26, opacity: 0.85, fontWeight: 600 }}>
+              <span>•••• 4721</span><span>6 currencies</span>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
       {/* ---------- six real flags burst from behind the card ---------- */}
       {ORDER.map((c, i) => {
         const p = flagsOut(i);
         if (p <= 0) return null;
         const base = -Math.PI / 2 + (i - 2.5) * 0.0 + (i * Math.PI * 2) / 6 + orbit;
-        const rx = 455, ry = 420;
+        const rx = 440, ry = 400;
         const pin = 1 - pull;
         const px = 540 + Math.cos(base) * rx * p * pin;
         const py = 1100 + Math.sin(base) * ry * p * pin;
         const depth = 0.85 + 0.15 * Math.sin(base);
-        const size = 168 * depth;
+        const size = 150 * depth;
         return (
           <div key={c} style={{ position: "absolute", left: px - size / 2, top: py - size / 2 + Math.sin(t * 2 + i) * 8, zIndex: Math.sin(base) > 0.3 ? 4 : 1, scale: String(Math.min(1.08, p)), opacity: Math.min(1, p * 2) * (1 - prog(f, 13.55, 13.75)) }}>
             <Flag c={c} size={size} />

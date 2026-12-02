@@ -207,7 +207,7 @@ export const pinSheet = (n: number) => `<div style="width:340px;background:#fff;
   <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">${[0, 1, 2, 3].map((i) => `<span style="width:54px;height:56px;border-radius:12px;border:${i === n ? "2px solid #4A0FD0" : "1px solid #ddd"};background:#fafafa;display:grid;place-items:center">${i < n ? '<i style="width:12px;height:12px;border-radius:50%;background:#111"></i>' : ""}</span>`).join("")}</div></div>`;
 
 export const splash = () =>
-  `<div class="scr" style="background:radial-gradient(circle at 50% 42%,#7b45f0,#4c12d4 55%,#3a0bb0);display:grid;place-items:center"><div style="text-align:center"><img src="${staticFile("logo.png")}" style="width:150px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.3))"><div style="color:#fff;font-size:28px;font-weight:700;margin-top:14px;font-family:Roboto">Lazervault</div></div></div>`;
+  `<div class="scr" style="background:#3E2F8C"><img src="${staticFile("splash.jpg")}" style="width:360px;height:800px;object-fit:cover;object-position:top;display:block"></div>`;
 
 export const Html: React.FC<{ html: string; style?: React.CSSProperties }> = ({ html, style }) => (
   <div className="lv" style={style} dangerouslySetInnerHTML={{ __html: html }} />

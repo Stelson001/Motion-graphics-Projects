@@ -63,7 +63,7 @@ export const BRAND = {
   orange: "#FF7A00",
   deep: "#1A0B3D",
   ink: "#14102A",
-  mute: "#6B6585",
+  mute: "#3E2F8C",
   light: "#E6D9FF",
   bg: "#F8F6FF",
   green: "#10B981",

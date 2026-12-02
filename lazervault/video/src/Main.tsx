@@ -4,7 +4,6 @@ import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
 import "./lib/fonts";
 import WORDS from "./words.json";
 import { Background } from "./components/Background";
-import { Captions } from "./components/Captions";
 import { Opening } from "./scenes/Opening";
 import { Turn } from "./scenes/Turn";
 import { Product } from "./scenes/Product";
@@ -70,7 +69,6 @@ export const Main: React.FC = () => {
       {inRange(t, 13.4, 20.05) ? <Turn /> : null}
       {inRange(t, 19.4, 41.85) ? <Product /> : null}
       {inRange(t, 41.6, 67.6) ? <Finale /> : null}
-      <Captions hidden={[[13.7, 15.0], [54.1, 67.6]]} />
 
       <Audio src={staticFile("vo.mp3")} />
       <Audio src={staticFile("music.wav")} volume={(fr) => duck[Math.min(duck.length - 1, fr)]} />

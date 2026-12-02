@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Bloom, Flag } from "../components/Bits";
-import { Logo } from "../components/Phone";
+import { Logo, Logo3D } from "../components/Phone";
 import { Headline } from "../components/Type";
 import { HEAD } from "../lib/fonts";
 import { ARRIVE, BRAND, GLIDE, LEAVE, mix, prog } from "../lib/motion";
@@ -24,9 +24,10 @@ export const Turn: React.FC = () => {
 
   // logo hero
   const lIn = prog(f, 13.75, 14.75, ARRIVE);
-  const lUp = prog(f, 14.7, 15.4, GLIDE);
-  const logoSize = mix(lUp, 430, 190);
-  const logoY = mix(lUp, 640, 150);
+  const lUp = prog(f, 14.7, 15.3, GLIDE);
+  const lOut = prog(f, 16.35, 16.85, LEAVE);
+  const logoSize = mix(lUp, 420, 300);
+  const logoY = mix(lUp, 560, 470) - lOut * 60;
   const word = prog(f, 14.1, 14.6) * (1 - prog(f, 14.65, 14.95, LEAVE));
 
   // bank cards
@@ -35,37 +36,34 @@ export const Turn: React.FC = () => {
   const flip = prog(f, 16.15, 16.75, ARRIVE);
   const lie = prog(f, 16.9, 17.7, GLIDE); // card lies back into 3D orbit plane
   const whip = prog(f, 19.2, 19.6, LEAVE);
-  const strike = prog(f, 15.45, 15.8, ARRIVE);
+  const strike = prog(f, 15.6, 15.95, ARRIVE);
 
-  const cardY = mix(lie, 1180, 1120) - whip * 1400;
+  const cardY = mix(lie, 1360, 1120) - whip * 1400;
 
   return (
     <AbsoluteFill>
       {/* glow behind logo */}
       <div style={{ position: "absolute", left: 540 - 520, top: logoY + logoSize / 2 - 520, width: 1040, height: 1040, borderRadius: "50%",
         background: "radial-gradient(circle, rgba(124,58,237,0.32), rgba(255,122,0,0.10) 45%, transparent 70%)", opacity: lIn * (1 - lUp * 0.6), scale: String(0.7 + 0.3 * lIn) }} />
-      {/* 3D ribbon logo */}
-      <div style={{ position: "absolute", left: 540 - logoSize / 2, top: logoY, width: logoSize, height: logoSize, perspective: 1600, opacity: Math.min(1, lIn * 2) * (1 - whip) }}>
-        <div style={{ transform: `rotateY(${(1 - lIn) * 75}deg) rotateZ(${(1 - lIn) * -18}deg) scale(${0.55 + 0.45 * lIn})`, filter: `blur(${(1 - lIn) * 16}px) drop-shadow(0 ${30 * (1 - lUp) + 10}px ${40 - lUp * 20}px rgba(76,15,214,0.35))` }}>
-          <Logo size={logoSize} />
-        </div>
+      {/* 3D ribbon logo (extruded), spins in then keeps a gentle turn */}
+      <div style={{ position: "absolute", left: 540 - logoSize / 2, top: logoY, opacity: Math.min(1, lIn * 2) * (1 - lOut), scale: String((0.55 + 0.45 * lIn) * (1 - lOut * 0.5)), filter: `blur(${(1 - lIn) * 14 + lOut * 12}px)` }}>
+        <Logo3D size={logoSize} ry={(1 - lIn) * -300 + Math.sin(t * 1.1) * 24} rx={Math.sin(t * 0.8) * 7} rz={(1 - lIn) * -14} />
       </div>
       {/* wordmark */}
-      <div style={{ position: "absolute", top: 1110, left: 0, right: 0, textAlign: "center", fontFamily: HEAD, fontWeight: 800, fontSize: 150, letterSpacing: "-0.045em", color: BRAND.ink }}>
+      <div style={{ position: "absolute", top: 1030, left: 0, right: 0, textAlign: "center", fontFamily: HEAD, fontWeight: 800, fontSize: 150, letterSpacing: "-0.045em", color: BRAND.ink }}>
         {"Lazervault".split("").map((ch, i) => {
           const p = prog(f, 14.1 + i * 0.03, 14.6 + i * 0.03, ARRIVE);
           return <span key={i} style={{ display: "inline-block", opacity: Math.min(1, p * 2) * (word > 0 ? 1 : 0) * (1 - prog(f, 14.65, 14.95, LEAVE)), filter: `blur(${(1 - p) * 14}px)`, translate: `0px ${(1 - p) * 40}px` }}>{ch}</span>;
         })}
       </div>
 
-      {/* headline A */}
-      <Headline y={430} at={14.83} out={16.55} wordTimes={[14.83, 14.95, 15.09, 15.35, 15.84, 15.95]}
-        lines={[{ text: "You don't need", size: 80, weight: 700, color: BRAND.mute }, { text: "multiple bank", size: 112 }, { text: "accounts", size: 112 }]} />
-      {/* strike through "multiple" */}
-      <div style={{ position: "absolute", left: 82, top: 430 + 82 + 60, height: 14, borderRadius: 8, width: 455 * strike, background: BRAND.orange, opacity: 1 - prog(f, 16.55, 16.9, LEAVE), boxShadow: "0 6px 16px rgba(255,122,0,0.4)" }} />
-      {/* headline B */}
-      <Headline y={150 + 230} x={0} width={1080} align="center" at={16.64} out={19.3} wordTimes={[16.64, 17.28, 17.38, 17.53, 17.82, 18.48]}
-        lines={[{ text: "Experience a", size: 76, weight: 700, color: BRAND.mute }, { text: "*world* of", size: 132 }, { text: "possibilities", size: 112 }]} />
+      {/* emphasis: Multiple (struck) bank accounts */}
+      <Headline y={815} x={0} width={1080} align="center" at={15.2} out={16.45} wordTimes={[15.2, 15.84, 15.95]}
+        lines={[{ text: "Multiple", size: 130 }, { text: "bank accounts", size: 76, weight: 700, color: BRAND.mute }]} />
+      <div style={{ position: "absolute", left: 540 - 265, top: 815 + 74, height: 14, borderRadius: 8, width: 530 * strike, background: BRAND.orange, opacity: 1 - prog(f, 16.45, 16.8, LEAVE), boxShadow: "0 6px 16px rgba(255,122,0,0.4)" }} />
+      {/* emphasis: world of possibilities */}
+      <Headline y={380} x={0} width={1080} align="center" at={17.3} out={19.2} wordTimes={[17.3, 17.38, 17.53, 18.48]}
+        lines={[{ text: "A world of", size: 72, weight: 700, color: BRAND.mute }, { text: "*possibilities*", size: 124 }]} />
 
       {/* orbit path + flags (behind) */}
       <OrbitPath f={f} lie={lie} whip={whip} back />
@@ -77,11 +75,11 @@ export const Turn: React.FC = () => {
           const p = bIn(i);
           if (p <= 0) return null;
           const fanX = (i - 1) * 120 * (1 - merge);
-          const fanY = (i - 1) * 70 * (1 - merge) + (1 - p) * 500;
+          const fanY = (i - 1) * 45 * (1 - merge) + (1 - p) * 500;
           const rot = (i - 1) * 9 * (1 - merge);
           return (
             <div key={i} style={{
-              position: "absolute", left: 540 - 300 + fanX, top: 1180 - 185 + fanY, width: 600, height: 370, borderRadius: 40, background: b.g,
+              position: "absolute", left: 540 - 300 + fanX, top: 1360 - 185 + fanY, width: 600, height: 370, borderRadius: 40, background: b.g,
               rotate: `${rot}deg`, opacity: p * (1 - prog(f, 16.3, 16.6)), filter: `blur(${(1 - p) * 14}px) grayscale(${merge})`,
               boxShadow: "0 30px 60px rgba(40,20,90,0.22)", padding: 36, fontFamily: HEAD, color: "rgba(255,255,255,0.9)",
               zIndex: i,

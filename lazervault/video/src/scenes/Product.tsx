@@ -199,30 +199,28 @@ export const Product: React.FC = () => {
 
       {/* ---------- S4 copy ---------- */}
       <Headline y={150} at={19.79} out={22.1} wordTimes={[19.79, 20.46]}
-        lines={[{ text: "Download", size: 80, weight: 700, color: BRAND.mute }, { text: "*Lazervault*", size: 126 }]} />
+        lines={[{ text: "Download", size: 72, weight: 700, color: BRAND.mute }, { text: "*Lazervault*", size: 126 }]} />
       {(() => {
         const p = pop(f, 21.45, 0.6);
         const o = prog(f, 22.05, 22.35, LEAVE);
         if (p <= 0 || o >= 1) return null;
         return <div style={{ position: "absolute", left: 90, top: 400, scale: String(p), transformOrigin: "0 50%", opacity: 1 - o, filter: `blur(${o * 10}px)` }}><PlayBadge scale={1} /></div>;
       })()}
-      <Headline y={150} at={22.3} out={23.85} wordTimes={[22.3, 22.56, 22.73, 23.09]}
-        lines={[{ text: "Create just", size: 80, weight: 700, color: BRAND.mute }, { text: "*one* *account*", size: 126 }]} />
-      <Headline y={150} at={23.6} out={25.75} wordTimes={[23.62, 24.04, 24.19, 24.43, 25.01]}
-        lines={[{ text: "Access up to", size: 80, weight: 700, color: BRAND.mute }, { text: "*six* currencies", size: 120 }]} />
+      <Headline y={150} at={22.3} out={23.85} wordTimes={[22.56, 22.73, 23.09]}
+        lines={[{ text: "Just", size: 72, weight: 700, color: BRAND.mute }, { text: "*one* account", size: 126 }]} />
+      <Headline y={150} at={23.6} out={25.75} wordTimes={[24.04, 24.19, 24.43, 25.01]}
+        lines={[{ text: "Up to", size: 72, weight: 700, color: BRAND.mute }, { text: "*six* currencies", size: 120 }]} />
 
       {/* ---------- S5 roll call (left column) ---------- */}
       <RollCall f={f} t={t} ci={ci} />
 
-      {/* ---------- S6 copy ---------- */}
-      <Headline y={140} at={33.16} out={36.25} wordTimes={[33.16, 33.26, 33.49, 34.82, 35.29, 35.53, 35.82]}
-        lines={[{ text: "Send & receive", size: 80, weight: 700, color: BRAND.mute }, { text: "between banks", size: 110 }, { text: "in *Nigeria*", size: 110 }]} />
-      <Headline y={140} at={36.72} out={37.75} wordTimes={[36.72, 36.91, 37.85]}
-        lines={[{ text: "Make", size: 80, weight: 700, color: BRAND.mute }, { text: "*international*", size: 118 }, { text: "transfers", size: 118 }]} />
-      <Headline y={140} at={38.16} out={39.95} wordTimes={[38.26, 38.49, 38.63, 39.0, 39.98]}
-        lines={[{ text: "Move your money", size: 80, weight: 700, color: BRAND.mute }, { text: "across *currencies*", size: 106 }]} />
-      <Headline y={140} at={40.4} out={41.45} wordTimes={[40.4, 40.63]}
-        lines={[{ text: "With", size: 80, weight: 700, color: BRAND.mute }, { text: "*convenience*", size: 126 }]} />
+      {/* ---------- S6 emphasis ---------- */}
+      <Headline y={150} at={33.16} out={36.25} wordTimes={[33.16, 33.26, 33.49, 35.53, 35.82]}
+        lines={[{ text: "Send & receive", size: 72, weight: 700, color: BRAND.mute }, { text: "in *Nigeria*", size: 126 }]} />
+      <Headline y={150} at={36.91} out={37.75} wordTimes={[36.91, 37.85]}
+        lines={[{ text: "*International*", size: 120 }, { text: "transfers", size: 80, weight: 700, color: BRAND.mute }]} />
+      <Headline y={150} at={39.0} out={40.3} wordTimes={[39.0, 39.98]}
+        lines={[{ text: "Across", size: 72, weight: 700, color: BRAND.mute }, { text: "*currencies*", size: 126 }]} />
     </AbsoluteFill>
   );
 };
