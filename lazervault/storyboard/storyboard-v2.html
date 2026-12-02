@@ -1,0 +1,136 @@
+<title>Lazervault Storyboard v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: director's animatic sheet for client approval
+   IDEA real rendered frames from the Remotion build, laid out as an animatic strip with the cut's own timing
+   PICTURE the motion preview (9:16 player) beside the frame grid
+   COLOUR the film's own light world: lavender-white ground, brand purple #5B21D6, orange #FF7A00 accent
+   TYPE Plus Jakarta Sans throughout (same face as the film)
+   LAYOUT title + preview player + reference findings on top; frame grid (6/4/2 across) below */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5FF,#100c1c);--ink:light-dark(#14102A,#f1eefb);--mut:light-dark(#5f5a78,#a39cba);--line:light-dark(#e4def5,#2a2540);--panel:light-dark(#ffffff,#17122a);--p:light-dark(#5B21D6,#a585ff);--or:#FF7A00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 14px;line-height:1.2}
+.lede{font-size:17px;color:var(--mut);max-width:62ch;margin:12px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 20px 50px rgba(60,20,150,.10)}
+.player video{width:100%;aspect-ratio:9/16;border-radius:14px;display:block;background:#efeaff}
+.player p{font-size:13px;color:var(--mut);margin:8px 4px 2px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:20px;white-space:nowrap}
+.fact span{font-size:13px;color:var(--mut)}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.ref{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.ref b{display:block;font-size:15.5px;margin-bottom:4px}
+.ref em{font-style:normal;color:var(--p);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}
+.fr{display:flex;flex-direction:column;gap:6px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mut)}
+.hd b{color:var(--ink);font-size:14px}
+.tc{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:#efeaff}
+.vo{font-size:13.5px;font-style:italic;border-left:3px solid var(--p);padding-left:8px;line-height:1.35}
+.nt{font-size:13px;line-height:1.4;color:var(--mut)}
+.turn{color:var(--or);font-weight:800}
+.q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.q .ref b{font-size:15.5px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.top{grid-template-columns:1fr}.player{max-width:360px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-template-columns:1fr}}
+</style>
+
+<section class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Lazervault explainer storyboard v2</h1>
+   <p class="lede">Every frame below is a real render from the Remotion build, not a sketch. The motion preview on the right is the same build played at full length with your voiceover. I'm still waiting for your approval before final polish.</p>
+   <div class="facts">
+    <div class="fact"><b>9:16</b><span>1080 × 1920, 30 fps</span></div>
+    <div class="fact"><b>67.5 s</b><span>your VO + end-card hold</span></div>
+    <div class="fact"><b>34 frames</b><span>one per 2 s window</span></div>
+    <div class="fact"><b>Light only</b><span>lavender-white world</span></div>
+   </div>
+   <h2 style="margin-top:28px">What I took from your references</h2>
+   <div class="refs" id="refs"></div>
+  </div>
+  <div class="player">
+   <video controls playsinline preload="metadata" poster="v2/f_013.0.jpg" src="lazervault-preview-720.mp4"></video>
+   <p>Motion preview, 720p. It uses a placeholder music bed I synthesised; swap in a licensed track for the final.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Frames</h2>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Before final render</h2>
+ <div class="q" id="qs"></div>
+</div></section>
+
+<script>
+{
+const VO=["Are you tired of transfer delays, complicated","banking processes and juggling","between multiple accounts just to move","your money? What if there's a better","way to manage your money? What","if one account could give you access to","six different currencies?","Well, with Lazervault, you don't need multiple","bank accounts to experience a world of financial","possibilities.","Download the Lazervault App on Google Play Store,","Create just one account and access up","to six different currencies:","Nigerian Naira, US Dollar,","British Pound, Ghanaian Cedi,","Kenyan Shilling, and South","African Rand.","Send and receive money seamlessly between","banks in Nigeria. Make international","transfers and move your money across","supported currencies with convenience.","Whether you're sending money across the street,","receiving payments from another country,","supporting family abroad, or","handling international transactions,","Lazervault makes moving money easier.","No unnecessary complications.","No drama. One account.","Six currencies. Local and","international transfers.","Lazervault. Finance that knows","and understands you.","Available on Google Play Store.","(music tail)"];
+const N=[
+"Your footage in a rounded frame enters with a 3D tilt and blur→sharp. The camera pushes in slowly. Kinetic type: \"Tired of transfer delays?\"",
+"Banking struggles swipe through the frame as glass notifications: Transfer pending, Network error, Visit a branch, Form 3 of 7. Each one arrives fast, drifts, then exits on the far side.",
+"\"Juggling multiple accounts\": three grey bank-app tiles spring out and jiggle around the frame. A \"Switching apps… 3 logins, 3 OTPs\" chip adds to it.",
+"\"Transfer failed\" slams in with a shake. On the pause the footage drains to greyscale, then the frame morphs into a prompt pill (the anchor).",
+"The pill types \"A better way to move money\" while \"better way\" lands in the brand gradient. Warm pads open in the music.",
+"The pill grows into the one-account card on the glide curve. Six real flags burst out from behind it with a small spring.",
+"The flags orbit the card. On the pause, flags and card are pulled into the centre for the turn.",
+"<span class=turn>TURN.</span> Light bloom, and the 3D ribbon logo rotates in and lands. \"Lazervault\" builds letter by letter, then the logo glides up.",
+"Three grey bank cards fan in. \"multiple\" is struck through in orange, then the cards merge and flip into one Lazervault card.",
+"The card lies back in 3D and the six flags orbit it on a dotted purple-to-orange path: \"a world of possibilities\".",
+"The card whips away. The Galaxy phone turns from side profile (titanium edge visible) to face camera, showing the splash. The Google Play badge springs in.",
+"App launch. The balance counts up to ₦248,350.00 and the service tiles cascade in.",
+"Tap on the currency pill. The sheet slides up and its six rows lift out of the glass toward camera as the phone turns.",
+"Roll call. The phone moves right; its balance card pops out and flips per currency. Big flag + name roll like a slot machine. The light tints to the flag's colour.",
+"Same rhythm: £185.20, then GH₵1,450.00. The left-hand list ticks off each currency.",
+"KSh12,800.00, then R2,150.00. All six are ticked.",
+"The phone swings back to centre and the screen turns into Send Money. A tap lands on the account field.",
+"The account number types in. \"Suggested destinations\" pops out of the screen in 3D, then a tap picks Access Bank.",
+"The Verified card pops out and back. The receipt shows ₦45,000 with a green check lifting off the glass. Then the phone whips through 360°.",
+"Exchange screen: ₦150,000 types in, the swap spins, $99.60 counts up, and a summary card pops out with both flags.",
+"The PIN sheet pops out and fills four dots. \"Converted\" success card with chime.",
+"Vignette 1: a notification launches out of the phone: \"Sent to Emeka · −₦12,500\".",
+"Vignette 2: \"Payment received · +£120.00 from London\" stacks on top.",
+"Vignette 3: \"Sent to Mum · Accra · −GH₵600\". Older cards recede in the stack.",
+"Zoom-through into a tilted wall of Galaxy phones scrolling diagonally (dashboards in every currency, exchange, receipt).",
+"Pull back to one phone. The notifications file into the transaction list, then \"easier.\" lands.",
+"The pain chips from the hook return and get struck through one by one, then fall away with gravity.",
+"\"No drama.\" is the film's only hard landing: a big word that settles with a slight overshoot. Then the three-row recap begins.",
+"\"Six currencies\" pops in with a tile of the six real flags.",
+"\"Local & international transfers\" with an orange swap tile. The rows collapse into the centre.",
+"Bloom. The ribbon logo turns 200° in 3D and lands; the wordmark builds.",
+"Tagline builds word by word: \"Finance that knows and understands you.\" Two Galaxy phones rise in from the bottom corners.",
+"End card: the Google Play badge springs in. Everything else holds with a slow drift.",
+"A light sweep crosses the wordmark and the music resolves. Hold so viewers can read it and screenshot."
+];
+const fmt=s=>{const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0')+(s%1?'.5':'')};
+document.getElementById('grid').innerHTML=N.map((n,i)=>{const a=i*2,b=i<33?a+2:67.5,f=i<33?(a+1).toFixed(1):'66.6';
+ return `<article class="fr"><div class="hd"><b>${i+1}</b><span class="tc">${fmt(a)}–${fmt(b)}</span></div>
+ <img loading="lazy" src="v2/f_${f.padStart(5,'0')}.jpg" alt="Frame ${i+1}">
+ <div class="vo">${VO[i]}</div><div class="nt">${n}</div></article>`}).join('');
+const R=[
+['Phones as real objects','<em>Applied:</em> a Galaxy-style 3D phone with an extruded titanium frame, side keys, back glass with a lens column, punch-hole and moving glass glare. It enters edge-on and turns to camera (Recarve, Volta), and whips 360° between features.'],
+['UI that leaves the glass','<em>Applied:</em> rows, suggestion cards, verified card, PIN sheet and success checks lift off the screen toward camera with real depth and shadow (Ignite, Cashably, Moolah).'],
+['Morph transitions with an anchor','<em>Applied:</em> footage frame → prompt pill → account card → flags, the way Cashably grows an orb into a bar into a phone. Each cut has something for the eye to follow.'],
+['Two-line kinetic headlines','<em>Applied:</em> a small grey setup line over a huge line with one gradient accent word, words blurring in on the VO (Apple Music, Moolah). Captions sit underneath, karaoke-style, for muted viewing.'],
+['Pacing on the beat','<em>Applied:</em> your references cut every 0.5–0.6 s in hype sections and hold 2–4 s on product. Here: fast chips and roll call, longer product holds, and one bloom at the turn.'],
+['Sound design','<em>Applied:</em> custom-built SFX (swishes on moves, pops on UI, ticks on typing, chimes on success, a riser into the turn), plus a ducked music bed that lifts in the pauses.'],
+];
+document.getElementById('refs').innerHTML=R.map(r=>`<div class="ref"><b>${r[0]}</b>${r[1]}</div>`).join('');
+const Q=[['Music','The preview uses a bed I synthesised. ElevenLabs music failed for lack of credits. Send a licensed track, or top up and I\'ll generate one.'],['Wordmark and font','Using Plus Jakarta Sans plus your ribbon logo. Send the official wordmark or typeface if you have them.'],['Names and banks','Demo persona "Chidinma Okafor" and Access, GTBank and Kuda as text-only monograms. OK to keep?']];
+document.getElementById('qs').innerHTML=Q.map(q=>`<div class="ref"><b>${q[0]}</b>${q[1]}</div>`).join('');
+}
+</script>

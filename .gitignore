@@ -1,2 +1,4 @@
 node_modules/
 lazervault/screens/assets.js
+lazervault/video/out/
+lazervault/video/.remotion/
