@@ -1,0 +1,208 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lazervault screens (rebuilt, demo values)</title>
+<script src="assets.js"></script>
+<style>
+@font-face{font-family:Roboto;font-weight:400;src:url(node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2)}
+@font-face{font-family:Roboto;font-weight:500;src:url(node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2)}
+@font-face{font-family:Roboto;font-weight:700;src:url(node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2)}
+@font-face{font-family:Roboto;font-weight:400;src:url(node_modules/@fontsource/roboto/files/roboto-latin-ext-400-normal.woff2);unicode-range:U+0100-02AF,U+20A0-20C0}
+@font-face{font-family:Roboto;font-weight:500;src:url(node_modules/@fontsource/roboto/files/roboto-latin-ext-500-normal.woff2);unicode-range:U+0100-02AF,U+20A0-20C0}
+@font-face{font-family:Roboto;font-weight:700;src:url(node_modules/@fontsource/roboto/files/roboto-latin-ext-700-normal.woff2);unicode-range:U+0100-02AF,U+20A0-20C0}
+:root{--p:#5B21D6;--p2:#4A0FD0;--deep:#1A0B3D;--or:#FF7A00;--lp:#EDE6FF;--ink:#1d1d22;--mut:#7d7d86;--ok:#10B981;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Roboto,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:24px;padding:24px;-webkit-font-smoothing:antialiased}
+.scr{width:360px;height:800px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
+.ic svg{width:100%;height:100%;display:block}
+.ic{display:inline-block;width:20px;height:20px;flex:none}
+.sb{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:13px;font-weight:500;color:#fff;position:relative;z-index:3}
+.sb .r{display:flex;gap:5px;align-items:center}
+.sb.dk{color:#111}
+.flag{width:22px;height:16px;border-radius:3px;object-fit:cover;display:inline-block}
+/* dashboard header */
+.hdr{background:linear-gradient(160deg,#5E1FE0 0%,#4C0FD6 70%,#5214DA 100%);border-radius:0 0 28px 28px;padding-bottom:22px;position:relative;box-shadow:0 10px 30px rgba(76,15,214,.25)}
+.toprow{display:flex;align-items:center;padding:10px 18px 0;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:500;font-size:14px;display:grid;place-items:center}
+.pill{height:44px;border-radius:22px;background:rgba(255,255,255,.16);display:flex;align-items:center;gap:8px;padding:0 14px;color:#fff;font-weight:500;font-size:15px}
+.circ{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;position:relative}
+.badge{position:absolute;top:-3px;right:-2px;width:18px;height:18px;border-radius:50%;background:#EF4444;color:#fff;font-size:10px;display:grid;place-items:center;border:2px solid #5a1ce0}
+.bal{margin:18px 30px 0;height:150px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));position:relative;overflow:hidden;padding:18px 22px;color:#fff}
+.bal:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.08);right:-50px;top:-60px}
+.bal:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.07);right:30px;bottom:-35px}
+.bal .t{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.bal .lbl{font-size:17px;font-weight:500}
+.chip{height:26px;border-radius:13px;padding:0 10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.amt{font-size:31px;font-weight:700;margin-top:20px;letter-spacing:-.3px;position:relative;z-index:1}
+.bal .b{display:flex;justify-content:space-between;align-items:center;margin-top:16px;position:relative;z-index:1}
+.ghost{height:30px;border-radius:15px;background:rgba(255,255,255,.14);padding:0 12px;font-size:13px;display:flex;align-items:center;gap:5px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.4)}
+.dots i.on{width:28px;background:#fff}
+.card{margin:16px 14px 0;background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(30,10,80,.07);padding:16px 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tile{height:74px;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(30,10,80,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:10.5px;font-weight:500;color:#222}
+.tile .ib{width:32px;height:32px;border-radius:50%;background:var(--lp);display:grid;place-items:center;color:var(--p)}
+.tile .ib .ic{width:16px;height:16px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;color:#aaa;z-index:4}
+.nav .home{width:58px;height:58px;border-radius:50%;background:#3F3DB8;color:#fff;display:grid;place-items:center;margin-top:-34px;border:5px solid #fff;box-shadow:0 -4px 12px rgba(0,0,0,.05)}
+.nav .lab{position:absolute;bottom:4px;left:22px;font-size:10px;color:#222}
+.txrow{display:flex;align-items:center;gap:12px;padding:10px 0}
+.txic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.txrow .m{flex:1;min-width:0}
+.txrow .n{font-size:14px;font-weight:500}
+.txrow .s{font-size:11.5px;color:var(--mut);margin-top:2px}
+.txrow .v{font-size:14px;font-weight:600;text-align:right}
+.txrow .v small{display:block;font-size:10.5px;color:var(--mut);font-weight:400;margin-top:2px}
+/* sheets */
+.dim{position:absolute;inset:0;background:rgba(20,8,50,.55);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:6;padding:12px 18px 20px}
+.grab{width:36px;height:4px;border-radius:2px;background:#ddd;margin:0 auto 14px}
+.btn{height:50px;border-radius:14px;display:grid;place-items:center;font-size:16px;font-weight:500}
+.btn.p{background:var(--p2);color:#fff}
+.btn.o{border:1.5px solid #e3e3e3;color:#555}
+/* dark */
+.dark{background:#0E0D14;color:#fff}
+.dk-card{background:#1E1D24;border:1px solid #2b2a33;border-radius:16px}
+.mono{font-family:ui-monospace,monospace}
+.cap{font-size:11px;color:#9b9ba6}
+</style>
+</head>
+<body>
+<div id="root" style="display:contents"></div>
+<script>
+const ic=(n,s=20,c='currentColor',sw)=>`<span class="ic" style="width:${s}px;height:${s}px;color:${c}">${(A.icons[n]||'').replace('stroke-width="2"',`stroke-width="${sw||2}"`)}</span>`;
+const fl=(c,w=22,h=16)=>`<img class="flag" style="width:${w}px;height:${h}px" src="${A.flags[c]}">`;
+const sb=(dk)=>`<div class="sb ${dk?'dk':''}"><span>9:41</span><span class="r">${ic('signal',14)}${ic('wifi',14)}${ic('battery-full',18)}</span></div>`;
+const DEMO={first:'Chidinma',ini:'CO',acct:'4721'};
+const CUR={
+ ng:{c:'NG',code:'NGN',sym:'₦',amt:'₦248,350.00',name:'Nigerian Naira',chg:'+12.4%'},
+ us:{c:'US',code:'USD',sym:'$',amt:'$320.50',name:'US Dollar',chg:'+3.1%'},
+ gb:{c:'GB',code:'GBP',sym:'£',amt:'£185.20',name:'British Pound',chg:'+1.8%'},
+ gh:{c:'GH',code:'GHS',sym:'GH₵',amt:'GH₵1,450.00',name:'Ghanaian Cedi',chg:'+4.6%'},
+ ke:{c:'KE',code:'KES',sym:'KSh',amt:'KSh12,800.00',name:'Kenyan Shilling',chg:'+2.2%'},
+ za:{c:'ZA',code:'ZAR',sym:'R',amt:'R2,150.00',name:'South African Rand',chg:'+2.9%'},
+};
+function header(cc,dimmed){const k=CUR[cc];return `
+<div class="hdr">${sb()}
+ <div class="toprow"><div class="av">${DEMO.ini}</div><div style="flex:1"></div>
+  <div class="pill">${fl(cc)} ${k.c} ${ic('chevron-down',16)}</div>
+  <div class="circ">${ic('bell',19)}<span class="badge">1</span></div>
+  <div class="circ" style="background:rgba(255,255,255,.24);box-shadow:0 0 18px rgba(255,255,255,.25)">${ic('mic',19)}</div>
+  <div class="circ">${ic('settings',19)}</div></div>
+ <div class="bal"><div class="t"><span class="lbl">Personal</span><span style="display:flex;gap:8px">
+   <span class="chip" style="background:rgba(16,185,129,.22);color:#7CF0C5">${k.chg} ${ic('chevron-down',12)}</span>
+   <span class="chip" style="background:rgba(255,255,255,.16);color:#fff">${ic('info',13)} Details</span></span></div>
+  <div class="amt">${k.amt}</div>
+  <div class="b"><span style="opacity:.7;font-size:14px">••••••${DEMO.acct}</span><span style="display:flex;gap:8px">
+   <span class="ghost">${ic('plus',14)} Deposit</span><span class="ghost">${ic('minus',14)} Withdraw</span></span></div>
+ </div>
+ <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+</div>`}
+const tiles=[['send','Send Funds'],['smartphone','Airtime'],['wifi','Data'],['receipt','Bills Hub'],['arrow-left-right','Exchange'],['gift','Gift Cards'],['file-text','Invoices'],['bitcoin','Crypto'],['users','Batch Transfer'],['hash','Tag Pay'],['split','Split Bills'],['ticket','Events']];
+const nav=()=>`<div class="nav"><div style="width:58px;position:relative"><div class="home">${ic('layout-grid',24)}</div></div>${ic('chart-column',22)}${ic('bot',22)}${ic('arrow-left-right',22)}${ic('sprout',22)}<span class="lab">Dashboard</span></div>`;
+const TX=[
+ ['arrow-down-left','#E7F8F1','#10B981','Payment from Tunde B.','London · GBP → NGN','+£120.00','Today, 10:24','#10B981'],
+ ['send','#EDE6FF','#5B21D6','Sent to Adaeze Nwosu','Access Bank · ••••0193','−₦45,000.00','Today, 09:12','#1d1d22'],
+ ['arrow-left-right','#FFF1E3','#FF7A00','Converted NGN → USD','Rate ₦1,506 / $1','+$99.60','Yesterday','#1d1d22'],
+ ['users','#EDE6FF','#5B21D6','Sent to Mum · Accra','Ghana · GHS','−GH₵600.00','Yesterday','#1d1d22'],
+ ['smartphone','#EEF2FF','#3F3DB8','Airtime · MTN','0803 ••• 5521','−₦2,000.00','28 Nov','#1d1d22'],
+];
+const txList=(n=5)=>TX.slice(0,n).map(t=>`<div class="txrow"><div class="txic" style="background:${t[1]};color:${t[2]}">${ic(t[0],18)}</div><div class="m"><div class="n">${t[3]}</div><div class="s">${t[4]}</div></div><div class="v" style="color:${t[7]}">${t[5]}<small>${t[6]}</small></div></div>`).join('');
+
+const S={};
+S['01-dashboard-ng']=()=>`<div class="scr" style="background:#F7F6FB">${header('ng')}
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--p);font-weight:700;font-size:19px">Hi ${DEMO.first} 👋</span><span class="chip" style="background:var(--lp);color:var(--p);height:30px;font-size:13px;padding:0 12px">View All ${ic('arrow-up-right',14)}</span></div>
+  <div class="grid">${tiles.map(t=>`<div class="tile"><span class="ib">${ic(t[0])}</span>${t[1]}</div>`).join('')}</div>
+  <div style="display:flex;justify-content:center;gap:6px;margin-top:14px"><i style="width:36px;height:7px;border-radius:4px;background:var(--p)"></i><i style="width:7px;height:7px;border-radius:4px;background:#cbbdf5"></i></div></div>
+ <div style="margin:16px 14px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between">Recent Transactions<span style="color:var(--p);font-weight:500;font-size:14px">See all</span></div>
+ <div style="margin:4px 14px 0">${txList(2)}</div>
+ ${nav()}</div>`;
+S['02-dashboard-transactions']=()=>`<div class="scr" style="background:#F7F6FB">${header('ng')}
+ <div style="margin:18px 18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between">Recent Transactions<span style="color:var(--p);font-weight:500;font-size:14px">See all</span></div>
+ <div class="card" style="padding:6px 14px">${txList(5)}</div>${nav()}</div>`;
+S['03-country-select']=()=>`<div class="scr" style="background:#F7F6FB">${header('ng')}<div class="dim"></div>
+ <div class="sheet" style="top:150px"><div class="grab"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px;font-weight:700">Select Currency</span><span class="circ" style="background:#f1f1f3;color:#555;width:38px;height:38px">${ic('x',18)}</span></div>
+ <div style="margin-top:14px;height:44px;border-radius:14px;background:#f3f3f5;display:flex;align-items:center;gap:10px;padding:0 14px;color:#aaa;font-size:14px">${ic('search',18,'#5B21D6')} Search country, code, or locale…</div>
+ <div style="font-size:12px;color:#888;margin:14px 0 8px">6 currencies · one account</div>
+ ${['ng','us','gb','gh','ke','za'].map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;margin-bottom:7px;background:${i==0?'#EDE6FF':'#fafafa'}">
+  <span style="width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center">${fl(c,26,19)}</span>
+  <div style="flex:1"><div style="font-size:15px;font-weight:500">${CUR[c].name}</div><div style="font-size:12px;color:#777;margin-top:2px">${CUR[c].code} · ${CUR[c].amt}</div></div>
+  ${i==0?`<span style="width:28px;height:28px;border-radius:50%;background:var(--p2);color:#fff;display:grid;place-items:center">${ic('check',15)}</span>`:''}</div>`).join('')}
+ </div></div>`;
+for(const c of ['us','gb','gh','ke','za']) S['04-card-'+c]=()=>`<div class="scr" style="background:#F7F6FB;height:330px">${header(c)}</div>`;
+S['04-card-ng']=()=>`<div class="scr" style="background:#F7F6FB;height:330px">${header('ng')}</div>`;
+const recipHead=(dim)=>`<div style="background:linear-gradient(160deg,#5E1FE0,#4C0FD6);height:180px;position:relative">${sb()}
+ <div style="display:flex;align-items:center;padding:14px 16px;color:#fff"><span style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center">${ic('arrow-left',20)}</span>
+ <span style="flex:1;text-align:center;font-size:19px;font-weight:500">Send Money</span><span class="circ" style="width:40px;height:40px;border:1.5px solid rgba(255,255,255,.4)">${ic('message-square',17)}</span></div></div>
+ <div style="background:#fff;border-radius:26px 26px 0 0;margin-top:-50px;position:relative;padding:18px 16px 0">
+ <div style="display:flex;justify-content:space-between">${[['qr-code','Scan QR'],['history','Scan History'],['users','Split Bills'],['calendar-clock','Scheduled'],['history','History']].map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:#333;width:60px"><span style="width:44px;height:44px;border-radius:50%;background:var(--lp);display:grid;place-items:center;color:var(--p)">${ic(x[0],19)}</span>${x[1]}</div>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:20px"><div style="flex:1;height:46px;border-radius:12px;background:var(--p2);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500">${ic('landmark',18)} Bank</div><div style="flex:1;height:46px;border-radius:12px;background:#f3f3f5;color:#333;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500">${ic('user',18,'#5B21D6')} Lazervault user</div></div>
+ <div style="font-size:12.5px;color:#555;margin-top:12px">Enter the account number, we'll suggest the bank automatically</div>
+ <div style="font-size:13px;margin-top:16px;color:#222">Account Number</div>`;
+const BANKS=[['AB','#F58220','Adaeze Nwosu','Access Bank'],['GT','#DD4F05','Adaeze C. Nwosu','GTBank'],['KB','#3B82F6','Adaeze Nwosu','Kuda Bank']];
+S['05-recipient-typing']=()=>`<div class="scr">${recipHead()}
+ <div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1;height:48px;border-radius:12px;border:2px solid var(--p2);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:15px;letter-spacing:.5px">${ic('wallet',18,'#5B21D6')}0123450193<span style="width:1.5px;height:20px;background:#222"></span></div>
+ <div style="width:64px;height:48px;border-radius:12px;background:var(--lp);border:1px solid #cdbff5;color:var(--p);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px">${ic('scan-line',18)}Scan</div></div>
+ <div style="margin-top:6px;width:262px;border:1.5px solid #d9cff7;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(60,20,150,.15);padding:10px 12px">
+  <div style="display:flex;gap:6px;align-items:center;font-size:12.5px;color:#444">${ic('sparkles',15,'#5B21D6')} Suggested destinations</div>
+  ${BANKS.map((b,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;${i?'border-top:1px solid #eee':''}"><span style="width:36px;height:36px;border-radius:10px;background:${b[1]};color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center">${b[0]}</span><div style="flex:1"><div style="font-size:13px;font-weight:600">${b[2].toUpperCase()}</div><div style="font-size:11px;color:#777">${b[3]} · •••• 0193</div></div>${ic('chevron-right',16,'#5B21D6')}</div>`).join('')}
+ </div></div></div>`;
+S['06-account-verified']=()=>`<div class="scr">${recipHead()}</div><div class="dim"></div>
+ <div class="sheet"><div class="grab"></div>
+  <div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#E7F8F1;display:grid;place-items:center">${ic('circle-check',24,'#10B981')}</span><span style="flex:1;font-size:19px;font-weight:600">Account Verified</span>${ic('x',20,'#777')}</div>
+  <div style="margin-top:16px;border-radius:18px;background:linear-gradient(135deg,#5B21D6,#6B2BEA);color:#fff;padding:18px">
+   <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.2)"><span style="width:38px;height:38px;border-radius:10px;background:#fff;color:#F58220;font-weight:700;font-size:13px;display:grid;place-items:center">AB</span>Access Bank</div>
+   <div style="font-size:11px;opacity:.75;margin-top:12px">Account Holder</div><div style="font-size:19px;font-weight:700;margin-top:3px">ADAEZE NWOSU</div>
+   <div style="font-size:11px;opacity:.75;margin-top:10px">Account No.</div><div style="font-size:17px;font-weight:500;margin-top:3px;letter-spacing:.5px">0123450193</div></div>
+  <div style="margin-top:12px;border-radius:12px;background:#FFF8E1;border:1px solid #F5D06B;color:#8a5a00;font-size:12.5px;padding:10px 12px;display:flex;gap:8px;align-items:center">${ic('info',16,'#E8A100')} Double-check the name matches the intended recipient.</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px"><span style="display:flex;gap:8px;align-items:center">${ic('bookmark',18,'#5B21D6')} Save Recipient</span><span style="width:46px;height:26px;border-radius:13px;background:#9d7cf0;position:relative"><i style="position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--p2)"></i></span></div>
+  <div style="display:flex;gap:10px;margin-top:18px"><div class="btn o" style="flex:1">Cancel</div><div class="btn p" style="flex:1.6;gap:8px;display:flex;align-items:center;justify-content:center">Confirm ${ic('circle-check',18)}</div></div>
+ </div></div>`;
+S['07-transfer-success']=()=>`<div class="scr dark" style="background:#0B0B0F">${sb()}
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px"><span class="circ" style="background:#1E1D24">${ic('arrow-left',20)}</span><span style="display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px"><img src="${A.logo}" style="width:26px;height:26px;object-fit:contain">Lazervault</span></div>
+ <div style="display:grid;place-items:center;margin-top:6px"><span style="width:76px;height:76px;border-radius:50%;background:radial-gradient(#10B981 55%,rgba(16,185,129,.25) 56%);display:grid;place-items:center;box-shadow:0 0 40px rgba(16,185,129,.35)">${ic('check',34,'#fff',3)}</span></div>
+ <div style="text-align:center;margin-top:12px;font-size:30px;font-weight:700">₦45,000.00</div>
+ <div style="text-align:center;font-size:12px;color:#9b9ba6;margin-top:4px">+ ₦13.00 fee · ₦45,013.00 total</div>
+ <div style="text-align:center;font-size:15px;margin-top:8px;color:#10B981;font-weight:500">Transfer Successful</div>
+ <div style="text-align:center;font-size:12px;color:#777;margin-top:4px">Completed · Today, 09:12</div>
+ <div class="dk-card" style="margin:18px 16px 0;padding:16px">
+  <div style="font-weight:600;margin-bottom:8px">Details</div>
+  ${[['Recipient','ADAEZE NWOSU'],['Bank','Access Bank'],['Account','•••• 0193'],['From',`${DEMO.first} Okafor (Personal •••• ${DEMO.acct})`],['Type','Domestic Transfer'],['Fee','₦13.00'],['Currency','NGN']].map(r=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span style="color:#8b8b96">${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+ </div>
+ <div style="position:absolute;bottom:18px;left:16px;right:16px;display:flex;gap:10px"><div class="btn" style="flex:1;background:#1E1D24;display:flex;gap:8px;align-items:center;justify-content:center">${ic('download',18)} Download</div><div class="btn" style="flex:1;background:#1E1D24;display:flex;gap:8px;align-items:center;justify-content:center">${ic('share-2',18)} Share</div></div></div>`;
+const exch=(filled)=>`<div class="scr dark" style="background:linear-gradient(#1a1033,#0B0B0F 40%)">${sb()}
+ <div style="display:flex;align-items:center;padding:8px 16px"><span>${ic('arrow-left',22)}</span><span style="flex:1;text-align:center;font-size:18px;font-weight:500">Currency Exchange</span><span class="circ" style="width:40px;height:40px;border:1.5px solid #5B21D6;background:transparent">${ic('message-square',17,'#7C3AED')}</span></div>
+ <div style="display:flex;gap:8px;align-items:center;margin:16px 14px 0">
+  <div class="dk-card" style="flex:1;padding:12px"><div class="cap">From</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:18px;font-weight:600">${fl('ng')} NGN</div><div class="cap" style="margin-top:4px">Nigerian Naira</div></div>
+  <span style="width:42px;height:42px;border-radius:50%;background:var(--p2);display:grid;place-items:center;flex:none;box-shadow:0 0 20px rgba(91,33,214,.6)">${ic('arrow-left-right',18,'#fff')}</span>
+  <div class="dk-card" style="flex:1;padding:12px"><div class="cap">To</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:18px;font-weight:600">${fl('us')} USD</div><div class="cap" style="margin-top:4px">US Dollar</div></div></div>
+ <div style="display:flex;justify-content:space-between;margin:8px 14px 0;font-size:11px;color:#9b9ba6"><span>Your NGN balance<br><b style="color:#8B5CF6;font-size:13px">₦248,350.00</b></span><span style="text-align:right">Your USD balance<br><b style="color:#8B5CF6;font-size:13px">$320.50</b></span></div>
+ <div class="dk-card" style="margin:12px 14px 0;padding:14px;border-color:#4a2a9a"><div class="cap">You send</div><div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span style="color:#9b9ba6;font-size:17px">NGN</span><span style="font-size:30px;font-weight:500">150,000</span><span style="width:2px;height:26px;background:#8B5CF6;align-self:center"></span></div></div>
+ <div style="display:flex;gap:8px;margin:10px 14px 0">${['50,000','100,000','150,000','MAX'].map(x=>`<div class="dk-card" style="flex:1;height:38px;display:grid;place-items:center;font-size:13px;font-weight:500;${x=='150,000'?'border-color:#5B21D6;background:#2a1a55':''}">${x}</div>`).join('')}</div>
+ <div class="dk-card" style="margin:10px 14px 0;padding:14px"><div class="cap">You receive</div><div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span style="color:#9b9ba6;font-size:17px">USD</span><span style="font-size:30px;font-weight:500;color:#10B981">99.60</span></div></div>
+ <div style="margin:12px auto 0;width:max-content;border-radius:20px;border:1px solid #333;background:#16151c;padding:8px 14px;font-size:12px;display:flex;gap:8px;align-items:center">${ic('info',14,'#7C3AED')} <b>1 USD ≈ ₦1,506</b><span style="color:#888;font-size:11px">Final rate locked at transfer</span></div>
+ <div class="dk-card" style="margin:12px 14px 0;padding:12px 14px;font-size:13px">
+  <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:#9b9ba6">Exchange rate</span><span>1 USD = ₦1,506.02</span></div>
+  <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:#9b9ba6">You send</span><span>150,000.00 NGN</span></div>
+  <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:#9b9ba6">You receive</span><span style="color:#10B981">99.60 USD</span></div></div>
+ <div class="btn p" style="position:absolute;left:14px;right:14px;bottom:18px;height:54px">Convert Now</div>
+ ${filled?`<div class="dim" style="background:rgba(0,0,0,.6)"></div><div class="sheet" style="padding-bottom:26px"><div class="grab"></div>
+  <div style="display:grid;place-items:center"><span style="width:62px;height:62px;border-radius:50%;background:var(--lp);display:grid;place-items:center">${ic('lock',28,'#5B21D6')}</span></div>
+  <div style="text-align:center;font-size:21px;font-weight:700;color:#111;margin-top:12px">Confirm Exchange</div>
+  <div style="text-align:center;font-size:13px;color:#666;margin-top:4px">Convert ₦150,000.00 to $99.60</div>
+  <div style="margin-top:14px;border:1px solid #eee;background:#fafafa;border-radius:14px;padding:12px;text-align:center"><div style="font-size:12px;color:#888">Amount</div><div style="font-size:26px;font-weight:700;color:var(--p2);margin-top:4px">₦150,000.00</div></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:18px">${[1,1,1,0].map((f,i)=>`<span style="width:54px;height:56px;border-radius:12px;border:${i==3?'2px solid #4A0FD0':'1px solid #ddd'};background:#fafafa;display:grid;place-items:center">${f?'<i style="width:12px;height:12px;border-radius:50%;background:#111"></i>':''}</span>`).join('')}</div>
+  <div class="btn o" style="margin-top:18px">Cancel</div></div>`:''}
+ </div>`;
+S['08-exchange']=()=>exch(false);
+S['09-exchange-pin']=()=>exch(true);
+S['10-splash']=()=>`<div class="scr" style="background:radial-gradient(circle at 50% 42%,#3a17a0,#1A0B3D 55%,#0B0B0F);display:grid;place-items:center"><div style="text-align:center"><img src="${A.logo}" style="width:150px"><div style="color:#fff;font-size:26px;font-weight:700;margin-top:14px;letter-spacing:.3px">Lazervault</div></div></div>`;
+
+const only=new URLSearchParams(location.search).get('s');
+document.getElementById('root').innerHTML=Object.entries(S).filter(([k])=>!only||k===only).map(([k,f])=>`<div id="${k}" style="position:relative">${f()}</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<title>Lazervault Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a director's storyboard handed to a client for approval
+   IDEA a printed animatic sheet: numbered 9:16 frames on a timeline strip, each with VO, picture and motion notes
+   PICTURE the frames themselves, drawn in the brand world (deep purple, ribbon logo, rebuilt app screens)
+   COLOUR Lazervault deep purple #1A0B3D ground for frames, white/near-black page, brand purple #5B21D6 + orange #FF7A00 accent
+   TYPE Plus Jakarta Sans for everything
+   LAYOUT title + summary across the top, VO waveform timeline strip, then a frame grid (4 across laptop, 2 at 720, 1 on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0a14);--ink:light-dark(#14111f,#f1eefb);--mut:light-dark(#5f5a70,#a39cba);--line:light-dark(#e6e2f0,#2a2540);--panel:light-dark(#f6f4fb,#151223);--p:#5B21D6;--pl:light-dark(#5B21D6,#9b7bff);--or:#FF7A00;--deep:#1A0B3D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 14px;line-height:1.2}
+.lede{font-size:17px;color:var(--mut);max-width:68ch;margin:12px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:20px;white-space:nowrap}
+.fact span{font-size:13px;color:var(--mut)}
+.tl{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.acts{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff}
+.acts div{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;border-right:1px solid rgba(255,255,255,.25)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sys .fact{font-size:14px;color:var(--ink)}
+.sys .fact h3{margin:0 0 6px;font-size:15px}
+.sw{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sw i{width:26px;height:26px;border-radius:7px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.fr{display:flex;flex-direction:column;gap:8px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mut)}
+.hd b{color:var(--ink);font-size:15px}
+.tc{font-variant-numeric:tabular-nums;white-space:nowrap}
+.turn{color:var(--or);font-weight:700}
+.sh{aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:var(--deep);container-type:inline-size;isolation:isolate}
+.vo{font-size:14px;font-style:italic;border-left:3px solid var(--pl);padding-left:9px;line-height:1.4}
+.nt{font-size:13.5px;line-height:1.45;color:var(--ink)}
+.nt p{margin:0 0 4px}
+.nt em{font-style:normal;color:var(--mut);font-weight:600}
+/* frame internals, sized in cqw so every frame scales */
+.bgd{position:absolute;inset:0;z-index:-1}
+.hl{position:absolute;left:8cqw;right:8cqw;font-weight:800;color:#fff;font-size:9.5cqw;line-height:1.08;letter-spacing:-.02em}
+.hl em{font-style:normal;color:#FF8A1F}
+.hl.g em{background:linear-gradient(90deg,#9b6bff,#FF7A00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl.s{font-size:7cqw;font-weight:700}
+.sub{position:absolute;left:8cqw;right:8cqw;color:rgba(255,255,255,.72);font-size:5cqw;font-weight:500}
+.phone{position:absolute;width:56cqw;aspect-ratio:9/19.6;border-radius:7cqw;background:#0b0b10;padding:1.6cqw;box-shadow:0 4cqw 10cqw rgba(0,0,0,.5),0 0 0 .5cqw rgba(255,255,255,.12)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:5.6cqw;display:block}
+.toast{position:absolute;left:10cqw;right:10cqw;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:3.5cqw;padding:2.6cqw 3.4cqw;color:#ddd;font-size:4.2cqw;display:flex;gap:2.4cqw;align-items:center;backdrop-filter:blur(4px)}
+.toast i{width:5.5cqw;height:5.5cqw;border-radius:50%;flex:none}
+.bank{position:absolute;width:44cqw;height:27cqw;border-radius:3.5cqw;background:linear-gradient(135deg,#5a5866,#34323d);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.55);font-size:3.6cqw;padding:3cqw;font-weight:600}
+.glass{position:absolute;left:18cqw;width:64cqw;height:39cqw;border-radius:5cqw;background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(74,15,208,.75));border:1px solid rgba(255,255,255,.3);box-shadow:0 0 12cqw rgba(124,58,237,.6);color:#fff;padding:5cqw;font-weight:700;font-size:4.5cqw}
+.sym{position:absolute;width:13cqw;height:13cqw;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;font-weight:700;font-size:4.6cqw}
+.logo{position:absolute;left:50%;transform:translateX(-50%)}
+.chip{position:absolute;display:flex;align-items:center;gap:2.5cqw;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10cqw;padding:2.2cqw 4cqw 2.2cqw 2.4cqw;color:#fff;font-weight:700;font-size:4.6cqw;white-space:nowrap}
+.chip img{width:7.5cqw;height:7.5cqw;border-radius:50%;object-fit:cover}
+.play{position:absolute;left:50%;transform:translateX(-50%);background:#000;border:1px solid #666;border-radius:2.4cqw;color:#fff;display:flex;align-items:center;gap:2.4cqw;padding:2cqw 4cqw;white-space:nowrap}
+.play small{display:block;font-size:2.7cqw;opacity:.8;letter-spacing:.02em}
+.play b{display:block;font-size:4.6cqw;line-height:1}
+.tri{width:6cqw;height:6.6cqw;background:linear-gradient(135deg,#00d7fe,#00f076 50%,#ffce00 60%,#ff3a44);clip-path:polygon(0 0,100% 50%,0 100%)}
+.tap{position:absolute;width:9cqw;height:9cqw;border-radius:50%;border:.8cqw solid #fff;background:rgba(255,255,255,.25);box-shadow:0 0 0 3cqw rgba(255,255,255,.12)}
+.notif{position:absolute;left:8cqw;right:8cqw;background:rgba(255,255,255,.95);border-radius:4cqw;padding:3cqw;display:flex;gap:3cqw;align-items:center;color:#14111f;font-size:3.8cqw;box-shadow:0 3cqw 8cqw rgba(0,0,0,.35)}
+.notif b{display:block;font-size:4.2cqw}
+.notif img{width:9cqw;height:9cqw;border-radius:2.4cqw;background:#1A0B3D;padding:1cqw}
+.ribbon{position:absolute;inset:0;pointer-events:none}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q .fact{font-size:15px}
+.q .fact b{font-size:16px;white-space:normal;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.screens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.screens figure{margin:0}
+.screens img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.screens figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sys{grid-template-columns:repeat(2,minmax(0,1fr))}.screens{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.top{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 12px}.q,.sys{grid-template-columns:1fr}.acts div{font-size:0;padding:0}table{font-size:13px}th,td{padding:6px 4px}.screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+
+<section class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Lazervault explainer: storyboard for approval</h1>
+   <p class="lede">34 frames, one every 2 seconds, timed to the Jessica voiceover (65.6 s) and held 1.9 s on the end card. Each frame is a snapshot of its 2-second window; the actual cuts follow the voiceover's word timings, which I measured from the audio (about ±0.2 s). The app screens are rebuilt with demo values a Nigerian user would recognise. Nothing is animated yet.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>9:16</b><span>1080 × 1920, 30 fps</span></div>
+   <div class="fact"><b>67.5 s</b><span>65.6 s VO + end-card hold</span></div>
+   <div class="fact"><b>34 frames</b><span>2 s apart, the last one 1.5 s</span></div>
+   <div class="fact"><b>1 turn</b><span>14 s, "Well, with Lazervault"</span></div>
+  </div>
+ </div>
+ <div class="tl">
+  <div class="acts" id="acts"></div>
+  <div class="ticks"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span><span>0:40</span><span>0:50</span><span>1:00</span><span>1:07</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Direction: "One ribbon, every currency"</h2>
+ <div class="sys">
+  <div class="fact"><h3>World</h3>Starts grey and cluttered (old banking), then turns deep purple at the turn. Night-purple ground #1A0B3D → #0B0B0F with a soft purple horizon glow and 3% film grain.<div class="sw"><i style="background:#3a3842"></i><i style="background:#1A0B3D"></i><i style="background:#0B0B0F"></i><i style="background:#5B21D6"></i><i style="background:#FF7A00"></i></div></div>
+  <div class="fact"><h3>Signature move</h3>The 3D purple-and-orange ribbon from the logo. It sweeps through frame at the turn, wipes away the clutter, threads the six currencies together, and closes the film. Used 3 times only.</div>
+  <div class="fact"><h3>Type and copy</h3>Plus Jakarta Sans ExtraBold for kinetic headlines (to confirm). One accent word per line in orange or the purple→orange brand gradient. Words blur in 90 ms apart and land 150 ms before the VO says them.</div>
+  <div class="fact"><h3>Motion</h3>Entrances use the fast-in, long-settle curve cubic-bezier(.16,1,.3,1) with an 18 px blur → sharp. Camera moves glide on (.83,0,.17,1). Every hold drifts in 3–4%. Small springs only on taps, toggles and checkmarks.</div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Frames</h2>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Rebuilt app screens with the new values</h2>
+ <p class="lede" style="margin:0 0 16px">These are not edited JPEGs. I rebuilt them as layers, so balances can count up, keys can type and sheets can slide during animation. Real names and account numbers from your screenshots are replaced with a demo persona.</p>
+ <div class="screens" id="screens"></div>
+ <div class="scroll" style="margin-top:22px"><table>
+  <thead><tr><th>Where</th><th>Your screenshot</th><th>Storyboard value</th></tr></thead>
+  <tbody id="vals"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Still needed from you</h2>
+ <div class="q" id="qs"></div>
+</div></section>
+
+<script>
+{
+const IMG='img/';
+const flag=c=>`${IMG}flag-${c}.svg`;
+const BG={
+ grey:'radial-gradient(120% 70% at 50% 30%,#3b3945,#17161c)',
+ grey2:'radial-gradient(120% 70% at 50% 40%,#2e2a3a,#121117)',
+ turn:'radial-gradient(90% 55% at 50% 100%,#5B21D6 0%,#2a0f73 45%,#0B0B0F 100%)',
+ deep:'radial-gradient(110% 60% at 50% 105%,#4a1bc4 0%,#1A0B3D 50%,#0B0B0F 100%)',
+ bloom:'radial-gradient(60% 40% at 50% 45%,#fff 0%,#c9b5ff 18%,#5B21D6 45%,#1A0B3D 80%)',
+ warm:'radial-gradient(100% 60% at 50% 100%,#FF7A00 0%,#7a2dbf 40%,#1A0B3D 75%,#0B0B0F 100%)'
+};
+const ph=(img,o={})=>`<div class="phone" style="left:${o.x??22}cqw;top:${o.y??30}cqw;transform:perspective(200cqw) rotateX(${o.rx??0}deg) rotateY(${o.ry??0}deg) rotate(${o.r??0}deg) scale(${o.s??1});transform-origin:50% 0">${`<img src="${IMG}${img}.webp" alt="">`}</div>`;
+const hl=(t,y,c='',size)=>`<div class="hl ${c}" style="top:${y}cqw${size?';font-size:'+size+'cqw':''}">${t}</div>`;
+const sub=(t,y)=>`<div class="sub" style="top:${y}cqw">${t}</div>`;
+const toast=(t,y,col,o=1,r=0)=>`<div class="toast" style="top:${y}cqw;opacity:${o};transform:rotate(${r}deg)"><i style="background:${col}"></i>${t}</div>`;
+const bank=(x,y,r,n,o=1)=>`<div class="bank" style="left:${x}cqw;top:${y}cqw;transform:rotate(${r}deg);opacity:${o}">${n}<div style="position:absolute;bottom:3cqw;left:3cqw;letter-spacing:.1em">•••• ${Math.floor(1000+((x*37+y*11)%8999))}</div></div>`;
+const logo=(w,y,glow)=>`<img class="logo" src="${IMG}logo.webp" style="width:${w}cqw;top:${y}cqw;${glow?'filter:drop-shadow(0 0 8cqw rgba(160,110,255,.8))':''}" alt="">`;
+const chip=(c,t,x,y,o=1)=>`<div class="chip" style="left:${x}cqw;top:${y}cqw;opacity:${o}"><img src="${flag(c)}" alt="">${t}</div>`;
+const play=y=>`<div class="play" style="top:${y}cqw"><span class="tri"></span><span><small>GET IT ON</small><b>Google Play</b></span></div>`;
+const tap=(x,y)=>`<div class="tap" style="left:${x}cqw;top:${y}cqw"></div>`;
+const notif=(title,body,y)=>`<div class="notif" style="top:${y}cqw"><img src="${IMG}logo.webp" alt=""><div><b>${title}</b>${body}</div></div>`;
+const syms=(cx,cy,r,o=1)=>['₦','$','£','₵','KSh','R'].map((s,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<div class="sym" style="left:${cx+r*Math.cos(a)-6.5}cqw;top:${cy+r*Math.sin(a)*1.0-6.5}cqw;opacity:${o}">${s}</div>`}).join('');
+const ribbon=(d,w=5)=>`<svg class="ribbon" viewBox="0 0 100 178" preserveAspectRatio="none"><defs><linearGradient id="rg${d.length}" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#FF7A00"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#rg${d.length})" stroke-width="${w}" stroke-linecap="round" opacity=".95"/></svg>`;
+const line=y=>`<div style="position:absolute;left:0;right:0;top:${y}cqw;height:.6cqw;background:linear-gradient(90deg,transparent,#c9b5ff,#fff,#c9b5ff,transparent);box-shadow:0 0 6cqw #9b6bff"></div>`;
+const arc=(x1,y1,x2,y2,h)=>`<svg class="ribbon" viewBox="0 0 100 178"><path d="M${x1} ${y1} Q ${(x1+x2)/2} ${Math.min(y1,y2)-h} ${x2} ${y2}" fill="none" stroke="#FF8A1F" stroke-width=".9" stroke-dasharray="2 1.6"/><circle cx="${x1}" cy="${y1}" r="1.8" fill="#fff"/><circle cx="${x2}" cy="${y2}" r="1.8" fill="#FF8A1F"/></svg>`;
+const globe=(cy,arcs)=>`<svg class="ribbon" viewBox="0 0 100 178"><g fill="none" stroke="rgba(190,170,255,.35)" stroke-width=".35"><circle cx="50" cy="${cy}" r="34"/><ellipse cx="50" cy="${cy}" rx="14" ry="34"/><ellipse cx="50" cy="${cy}" rx="27" ry="34"/><line x1="16" y1="${cy}" x2="84" y2="${cy}"/><ellipse cx="50" cy="${cy}" rx="34" ry="12"/><ellipse cx="50" cy="${cy-20}" rx="27" ry="4"/><ellipse cx="50" cy="${cy+20}" rx="27" ry="4"/></g>${arcs.map(a=>`<path d="M${a[0]} ${a[1]} Q ${(a[0]+a[2])/2} ${Math.min(a[1],a[3])-14} ${a[2]} ${a[3]}" fill="none" stroke="#FF8A1F" stroke-width=".8"/><circle cx="${a[2]}" cy="${a[3]}" r="1.4" fill="#FF8A1F"/><circle cx="${a[0]}" cy="${a[1]}" r="1.4" fill="#fff"/>`).join('')}</svg>`;
+const flagsRow=(y,o=1)=>['ng','us','gb','gh','ke','za'].map((c,i)=>`<img src="${flag(c)}" style="position:absolute;top:${y}cqw;left:${11+i*13.5}cqw;width:10cqw;height:10cqw;border-radius:50%;object-fit:cover;border:.6cqw solid rgba(255,255,255,.8);opacity:${o}" alt="">`).join('');
+
+const ACTS=[[0,7.25,'Hook: the pain','#4a4756'],[7.25,14,'What if','#3a2a78'],[14,20,'Turn','#FF7A00'],[20,33,'One account, six currencies','#5B21D6'],[33,42,'Local + international','#4A0FD0'],[42,52,'Every use','#6d3fe0'],[52,60,'Recap','#3a2a78'],[60,67.5,'Brand + CTA','#1A0B3D']];
+document.getElementById('acts').innerHTML=ACTS.map(a=>`<div style="flex:${a[1]-a[0]};background:${a[3]}">${a[2]}</div>`).join('');
+
+/* [vo, picture, motion, transition out, bg, layers] */
+const F=[
+['Are you tired of transfer delays,','Grey, slightly cold world. One notification drops in centre: "Transfer pending · 2 working days" with an amber hourglass. Headline types underneath.','Toast slides down 40 px with blur → sharp; hourglass flips once. Slow 4% push-in. Low hum in the sound bed.','Hold, more toasts stack in.','grey',()=>toast('Transfer pending · 2 working days',46,'#F59E0B')+hl('Tired of transfer <em>delays</em>?',80)],
+['complicated banking processes','Toasts multiply and pile at slight angles: "Visit a branch to verify", "Form 3 of 7", "OTP expired". The headline swaps words.','Stack staggers in every 120 ms, each new toast nudging the others down. The headline word wheel rolls "delays" → "processes".','Toasts shrink back as bank cards fan in.','grey',()=>toast('Visit a branch to verify',22,'#EF4444',.8,-3)+toast('Form 3 of 7',36,'#8F8CB3',.9,2)+toast('OTP expired. Try again',50,'#F59E0B',1,-1)+hl('Complicated <em>processes</em>',84)],
+['and juggling between multiple accounts','Four generic grey bank cards (no real bank names) juggle around the frame centre. They are flat, colourless and slightly out of focus.','Cards orbit on overlapping arcs at different speeds, with a little jitter and motion blur. It should feel awkward on purpose.','Cards jam together.','grey',()=>bank(8,24,-12,'Bank A')+bank(48,30,9,'Bank B',.85)+bank(12,56,6,'Bank C',.9)+bank(46,62,-8,'Bank D')+hl('Juggling <em>multiple</em> accounts',104)],
+['just to move your money? (pause)','The cards collide and stack crooked. A ₦ coin tries to slide across and gets stuck between them. During the 0.6 s pause everything freezes and dims to 40%.','Collision with a small overshoot, then a hard freeze at 6.7 s. Sound drops to near-silence.','A thin purple light line slices across the frozen frame.','grey2',()=>bank(18,46,-6,'Bank A',.45)+bank(30,52,4,'Bank B',.45)+bank(24,58,-2,'Bank C',.45)+`<div class="sym" style="left:44cqw;top:70cqw;width:14cqw;height:14cqw;background:#2a2733">₦</div>`+hl('Just to move <em>your money</em>?',104)],
+['What if there\'s a better way to manage your money?','The light line expands. The grey world above it falls away and deep purple washes in from the bottom. Headline in white with "better way" in the brand gradient.','Line scales x from 0 to 100% (0.5 s, house curve), then the background fill rises on the glide curve. First warmth in the music.','The line folds into a rectangle.','deep',()=>line(70)+hl('A <em>better way</em> to manage your money?',96,'g')],
+['What if one account could give you','The line folds into a single glowing glass card in the centre. It is the Lazervault balance card shape, still blank.','Card builds edges-first (stroke draw 0.4 s), then the glass fill fades in. Rim light runs along the top edge.','Hold.','deep',()=>`<div class="glass" style="top:56cqw">One account<div style="font-size:9cqw;margin-top:4cqw;opacity:.9">••••••</div></div>`+hl('What if <em>one</em> account…',30,'g')],
+['access to six different currencies?','Six currency symbols (₦ $ £ ₵ KSh R) pop out of the card and settle into an orbit around it. A big "6" sits behind the card at 12% opacity.','Symbols pop with a small spring (≤8% overshoot), 80 ms apart, then orbit slowly. At 13.2 s the pause starts and everything pulls inward.','Everything sucks into the card centre, then the turn.','deep',()=>`<div style="position:absolute;top:30cqw;left:0;right:0;text-align:center;font-size:90cqw;font-weight:800;color:rgba(255,255,255,.07);line-height:1">6</div>`+`<div class="glass" style="top:76cqw;left:25cqw;width:50cqw;height:31cqw">One account</div>`+syms(50,92,34)+hl('…six different <em>currencies</em>?',140,'g s')],
+['<span class="turn">TURN</span> · Well, with Lazervault,','The big transition. A white light bloom from the card centre fills the frame, then the 3D ribbon logo sweeps in and lands centre with the wordmark below.','Bloom: exposure up over 6 frames, down over 10. Ribbon enters on a curved path from the bottom-left, rotating about 40° in 3D, and settles in 0.9 s. Bass hit plus a soft whoosh.','The ribbon unwinds into a long stroke.','bloom',()=>logo(58,48,1)+`<div style="position:absolute;top:118cqw;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:10cqw;letter-spacing:-.02em">Lazervault</div>`],
+['you don\'t need multiple bank accounts','The old grey bank cards from frame 3 drift back in, dull. The ribbon stroke sweeps across and wipes them away. "multiple" gets struck through in orange.','Wipe follows the ribbon path (0.7 s). The cards fall off with blur and opacity. The strikethrough draws left to right in 0.3 s.','The ribbon curls into a globe outline.','deep',()=>bank(10,40,-8,'Bank A',.35)+bank(46,48,7,'Bank B',.3)+ribbon('M-5 120 C 30 70, 60 140, 105 60',4)+hl('You don\'t need <s style="text-decoration-color:#FF7A00;text-decoration-thickness:1.2cqw">multiple</s> bank accounts',112)],
+['to experience a world of financial possibilities.','A thin-line globe in light purple with six glowing points (Lagos, London, New York, Accra, Nairobi, Johannesburg) linked by orange arcs.','Globe rotates 15° over the beat. Arcs draw out from Lagos 100 ms apart, each with a small light travelling along it.','The globe sinks; a phone rises in its place.','deep',()=>globe(78,[[47,86,38,64],[47,86,26,70],[47,86,50,84],[47,86,60,95],[47,86,57,104]])+hl('A <em>world</em> of possibilities',130,'g')],
+['Download the Lazervault App on Google Play Store,','An Android phone rises from the bottom showing the Lazervault splash. The official "Get it on Google Play" badge pops in underneath.','Phone enters at 15° rotateX and settles flat (0.8 s). Badge springs in 200 ms later. Camera keeps a slow upward drift.','Splash dissolves into the dashboard on the same phone.','deep',()=>ph('10-splash',{y:18,s:.9,rx:8})+play(140)],
+['Create just one account','Same phone. The dashboard builds: header first, then the balance counts up ₦0.00 → ₦248,350.00, then the service tiles cascade in.','Balance counter runs 0.9 s with ease-out so the last digits slow down. Tiles stagger 40 ms. Headline "Just one account" to the left of the phone.','Phone tilts back, ready for the sheet.','deep',()=>ph('01-dashboard-ng',{x:30,y:40,s:.9,ry:-14})+hl('Just <em>one</em> account',14,'g s')],
+['and access up to six different currencies:','A tap lands on the NG currency pill. The "Select currency" sheet slides up listing all six currencies with their balances.','Tap: ring pulses, pill presses to 0.97. Sheet rises with a spring and the rows stagger in 50 ms apart.','Camera pushes into the balance card.','deep',()=>ph('03-country-select',{y:26,s:.98})+tap(39,38)+hl('<em>6</em> currencies',12,'g s')],
+['Nigerian Naira, US Dollar','Close-up on the balance card, filling most of the frame. A flag chip and the currency name sit above it. The card flips NGN ₦248,350.00 → USD $320.50 exactly as the VO names each one.','Each swap: the card turns on its y-axis (0.35 s, glide), flag and amount roll vertically, the chip label crossfades. About 1 s per currency, cut to the VO words.','Next flip.','deep',()=>chip('ng','Nigerian Naira',8,26,.45)+chip('us','US Dollar',8,44)+`<div style="position:absolute;left:4cqw;right:4cqw;top:66cqw;border-radius:4cqw;overflow:hidden;box-shadow:0 4cqw 10cqw rgba(0,0,0,.5)"><img src="${IMG}04-card-us.webp" style="width:100%;display:block" alt=""></div>`+flagsRow(152,.35)],
+['British Pound, Ghanaian Cedi','Same layout. The card flips to £185.20, then GH₵1,450.00. The flags row along the bottom fills in one by one, keeping count.','Same flip rhythm, so the repetition turns into a beat. Each flag in the row lights from 35% to 100% with a small pop.','Next flip.','deep',()=>chip('gb','British Pound',8,26,.45)+chip('gh','Ghanaian Cedi',8,44)+`<div style="position:absolute;left:4cqw;right:4cqw;top:66cqw;border-radius:4cqw;overflow:hidden;box-shadow:0 4cqw 10cqw rgba(0,0,0,.5)"><img src="${IMG}04-card-gh.webp" style="width:100%;display:block" alt=""></div>`+flagsRow(152,.7)],
+['Kenyan Shilling, and South African Rand','The card flips to KSh12,800.00, then R2,150.00. All six flags in the row are now lit.','The last flip lands with a slightly bigger settle. Then the six flags slide up and arc over the card.','The ribbon threads through the six flags.','deep',()=>chip('ke','Kenyan Shilling',8,26,.45)+chip('za','South African Rand',8,44)+`<div style="position:absolute;left:4cqw;right:4cqw;top:66cqw;border-radius:4cqw;overflow:hidden;box-shadow:0 4cqw 10cqw rgba(0,0,0,.5)"><img src="${IMG}04-card-za.webp" style="width:100%;display:block" alt=""></div>`+flagsRow(152,1)],
+['(pause) Send and receive money','Second ribbon moment: the ribbon threads through all six flags like beads, then pulls back to reveal the phone on the dashboard. A tap lands on "Send Funds".','Ribbon passes through in 0.6 s during the VO pause. Phone pulls back from the card (camera dolly out, glide). Tap ring on the tile.','Screen pushes to Send Money.','deep',()=>flagsRow(16)+ribbon('M-5 30 C 25 10, 45 40, 60 22 S 90 18, 105 30',3)+ph('01-dashboard-ng',{y:42,s:.82})+tap(30,112)],
+['seamlessly between banks in Nigeria.','Send Money screen. The account number types in; "Suggested destinations" drops in with three Nigerian banks. A tap picks the first one.','Digits type at about 18 per second with a blinking caret. Suggestions spring in 60 ms apart. Headline "Between banks in Nigeria" above.','Account Verified sheet slides up, then a quick cut to the receipt.','deep',()=>ph('05-recipient-typing',{y:34,s:.96})+tap(30,121)+hl('Between banks in <em>Nigeria</em>',10,'g s')],
+['Make international transfers','Fast proof: Account Verified sheet → Confirm tapped → receipt "₦45,000.00 · Transfer Successful" with a green check. Then the phone swings to the Exchange screen.','Verified sheet 0.4 s. Check draws with a spring pop and a soft chime. Phone swings in 3D (rotateY 25° → 0) to the Exchange screen as "international" lands.','Swing.','deep',()=>ph('07-transfer-success',{x:8,y:30,s:.78,ry:18})+ph('08-exchange',{x:44,y:38,s:.78,ry:-18})+hl('<em>International</em> transfers',10,'g s')],
+['and move your money across supported currencies','Exchange screen in focus. "You send NGN 150,000" types in, the swap button spins once, and "You receive USD 99.60" counts up in green.','Swap button turns 180° (0.4 s). The receive value rolls up digit by digit. The rate pill "1 USD ≈ ₦1,506" highlights with a soft glow.','Tap on Convert Now.','deep',()=>ph('08-exchange',{y:26,s:1})+hl('Across <em>currencies</em>',8,'g s')],
+['with convenience. (pause)','The PIN sheet rises. Four dots fill in quick rhythm, the sheet drops, and a big green check blooms. "Converted ₦150,000 → $99.60".','PIN dots fill 90 ms apart. Check: scale 0 → 1 with a spring and a rim glow. During the pause the camera drifts back and the phone shrinks into a corner.','The phone shrinks; a street map grows behind it.','deep',()=>ph('09-exchange-pin',{y:26,s:1})+hl('With <em>convenience</em>',8,'g s')],
+['Whether you\'re sending money across the street,','Vignette 1 of 4. A clean line-drawn street map in purple. Two pins one block apart, joined by a short orange arc. A notification card reads "Sent ₦12,500 to Emeka · 2 secs".','Arc draws in 0.4 s, a light dot travels along it, and the notification drops in. The map drifts slowly upward.','The map zooms out to the globe.','deep',()=>`<svg class="ribbon" viewBox="0 0 100 178"><g stroke="rgba(190,170,255,.25)" stroke-width="3" fill="none"><path d="M0 80 H100 M0 110 H100 M30 40 V178 M70 40 V178"/></g></svg>`+arc(30,96,70,96,10)+notif('Sent ₦12,500 to Emeka','Delivered in 2 secs',122)+hl('Across the <em>street</em>',16,'g s')],
+['receiving payments from another country,','Vignette 2. Map zooms out to the globe. An arc runs London → Lagos. Notification: "Received £120.00 from Tunde B. · London".','Zoom-out on the glide curve, 0.6 s. Arc draws inward to Lagos with an orange light trail. Notification pops with a soft tick.','The globe turns east.','deep',()=>globe(70,[[38,56,47,82]])+notif('Received £120.00','From Tunde B. · London',118)+hl('From another <em>country</em>',12,'g s')],
+['supporting family abroad,','Vignette 3. Globe turns. The arc runs Lagos → Accra. Notification: "Sent GH₵600.00 to Mum · Accra".','Globe rotates 20°. A warm orange glow blooms gently at Accra when the arc lands, the emotional beat of the film.','More arcs fire.','warm',()=>globe(70,[[47,82,40,84]])+notif('Sent GH₵600.00 to Mum','Accra, Ghana',118)+hl('Supporting <em>family</em> abroad',12,'g s')],
+['or handling international transactions,','Vignette 4. Arcs fire between all six cities at once. The phone slides back in on the right showing Recent Transactions, filling row by row.','Five arcs, 70 ms apart. Transaction rows stagger in 60 ms apart, each amount counting.','The arcs converge into the phone.','deep',()=>globe(60,[[47,72,38,48],[47,72,26,56],[47,72,40,74],[47,72,57,90],[47,72,60,80]])+ph('02-dashboard-transactions',{x:40,y:84,s:.66,ry:-14})+hl('International <em>transactions</em>',8,'g s')],
+['Lazervault makes moving money easier.','All arcs bend and flow into the phone screen. The phone settles centre with the full transaction list. Headline below with "easier" in orange.','Arcs converge (0.5 s, glide) and flash once on the screen. Phone settles flat. Headline words blur in.','The ribbon wipe returns.','deep',()=>ph('02-dashboard-transactions',{y:14,s:.92})+hl('Moving money, <em>easier</em>',150,'g s')],
+['No unnecessary complications.','Callback to frame 2: the grey clutter toasts flash back on top of the purple world, then the ribbon sweeps across and wipes every one of them away.','Toasts snap in for 6 frames, then the ribbon wipe (0.5 s) takes them off with motion blur. Clean whoosh.','The frame is left empty and clean.','deep',()=>toast('Visit a branch to verify',30,'#EF4444',.5,-3)+toast('Form 3 of 7',46,'#8F8CB3',.5,2)+ribbon('M-5 95 C 30 55, 60 85, 105 15',6)+hl('No unnecessary <em>complications</em>',112)],
+['No drama. (pause) One account.','"No drama." alone on a clean frame, a deliberate held beat. Then the glass card from frame 6 returns as "One account".','"No drama." lands as one block with no blur, the only hard landing in the film, and holds for 0.5 s. Then the card builds in.','Card holds; flags arrive.','deep',()=>hl('No <em>drama</em>.',40,'g','14')+`<div class="glass" style="top:92cqw">One account</div>`],
+['Six currencies.','The six flags snap around the card in a tidy hexagon, each one landing on the beat.','Flags spring in at 50 ms stagger. The card gets a subtle orange rim light.','Two chips slide up beneath.','deep',()=>`<div class="glass" style="top:70cqw;left:25cqw;width:50cqw;height:31cqw">One account</div>`+['ng','us','gb','gh','ke','za'].map((c,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<img src="${flag(c)}" style="position:absolute;left:${50+36*Math.cos(a)-6}cqw;top:${86+36*Math.sin(a)-6}cqw;width:12cqw;height:12cqw;border-radius:50%;object-fit:cover;border:.6cqw solid #fff" alt="">`}).join('')+hl('Six <em>currencies</em>.',138,'g s')],
+['Local and international transfers.','Two pill chips slide up beneath the card: "Local" (pin icon) and "International" (globe icon), with a thin orange arc joining them.','Chips enter from below with blur, 120 ms apart. The arc draws between them.','Everything collapses into the ribbon logo.','deep',()=>`<div class="glass" style="top:40cqw;left:25cqw;width:50cqw;height:31cqw">One account</div>`+`<div class="chip" style="left:10cqw;top:96cqw">Local</div><div class="chip" style="left:46cqw;top:96cqw">International</div>`+arc(24,116,68,116,-6)+hl('Local and <em>international</em> transfers.',130,'g s')],
+['Lazervault.','Third and final ribbon moment. Card, chips and flags fold into the 3D ribbon logo, which turns once in 3D and settles with a soft bloom. Wordmark builds below.','Logo turns 25° in y then settles (0.9 s). Wordmark letters blur in 30 ms apart. A brand gradient horizon glows at the bottom.','Hold; the tagline types in.','turn',()=>logo(54,40,1)+`<div style="position:absolute;top:104cqw;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:10cqw;letter-spacing:-.02em">Lazervault</div>`],
+['Finance that knows and understands you.','Logo moves up. The tagline builds word by word in two lines, with "understands you" in the brand gradient.','Words blur in 90 ms apart, timed to the VO. Logo drifts 3% larger through the hold.','Google Play badge joins.','turn',()=>logo(40,26,1)+`<div style="position:absolute;top:76cqw;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:7cqw">Lazervault</div>`+`<div class="hl g" style="top:100cqw;text-align:center;font-size:7.5cqw">Finance that knows and <em>understands you</em>.</div>`],
+['Available on Google Play Store.','End card: logo, wordmark, tagline (smaller) and the official Google Play badge as the CTA.','Badge springs in with a soft rim light. Everything else holds and drifts.','Hold.','turn',()=>logo(36,22,1)+`<div style="position:absolute;top:64cqw;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:7cqw">Lazervault</div><div class="sub" style="top:78cqw;text-align:center">Finance that knows and understands you.</div>`+play(108)],
+['(music tail, no VO)','End card holds clean for 1.9 s after the VO ends so viewers can read and screenshot it. The logo shimmers once and the music resolves.','Single light sweep across the ribbon (0.6 s). No other motion except the slow drift. Fade to black over the last 8 frames.','End.','turn',()=>logo(36,22,1)+`<div style="position:absolute;top:64cqw;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:7cqw">Lazervault</div><div class="sub" style="top:78cqw;text-align:center">Finance that knows and understands you.</div>`+play(108)]
+];
+const fmt=s=>{const m=Math.floor(s/60),r=(s%60).toFixed(0).padStart(2,'0');return `${m}:${r}`};
+document.getElementById('grid').innerHTML=F.map((f,i)=>{const a=i*2,b=Math.min(a+2,67.5);return `<article class="fr">
+ <div class="hd"><b>Frame ${i+1}</b><span class="tc">${fmt(a)}–${b===67.5?'1:07.5':fmt(b)}</span></div>
+ <div class="sh"><div class="bgd" style="background:${BG[f[4]]}"></div>${f[5]()}</div>
+ <div class="vo">${f[0]}</div>
+ <div class="nt"><p><em>Picture:</em> ${f[1]}</p><p><em>Motion:</em> ${f[2]}</p><p><em>Out:</em> ${f[3]}</p></div>
+</article>`}).join('');
+
+const SCR=[['01-dashboard-ng','Dashboard'],['03-country-select','Currencies'],['04-card-ke','Balance card (×6)'],['05-recipient-typing','Send money'],['06-account-verified','Verified'],['07-transfer-success','Receipt'],['08-exchange','Exchange'],['09-exchange-pin','PIN confirm']];
+document.getElementById('screens').innerHTML=SCR.map(s=>`<figure><img src="${IMG}${s[0]}.webp" alt="${s[1]}"><figcaption>${s[1]}</figcaption></figure>`).join('');
+
+const V=[['NGN balance','₦300.01 / ₦2,733.70','₦248,350.00'],['USD balance','$0.00','$320.50'],['GBP balance','£0.00','£185.20'],['GHS balance','GH₵0.00','GH₵1,450.00'],['KES balance','KSh0.00','KSh12,800.00'],['ZAR balance','R0.00','R2,150.00'],['Bank transfer','₦150.00 + ₦13 fee','₦45,000.00 + ₦13 fee'],['Exchange','₦300 → $0.20','₦150,000 → $99.60'],['Exchange rate','1 NGN ≈ 0.000664 USD','1 USD ≈ ₦1,506 (same rate, flipped)'],['Account holder','Jeremiah (real name)','Chidinma Okafor (demo)'],['Recipient','Real name, real account no.','Adaeze Nwosu · Access Bank · 0123450193 (demo)'],['Recent transactions','Empty','5 rows: +£120 from London, −₦45,000, +$99.60, −GH₵600 to Mum, −₦2,000 airtime']];
+document.getElementById('vals').innerHTML=V.map(v=>`<tr><td>${v[0]}</td><td class="n">${v[1]}</td><td>${v[2]}</td></tr>`).join('');
+
+const Q=[['1. Music','Do you have a licensed track? If not, I\'ll suggest a minimal, warm Afro-electronic bed at about 100–105 BPM that builds at the turn (14 s).'],['2. Wordmark and font','Is there a "Lazervault" wordmark file, and which typeface does the brand use? I used Plus Jakarta Sans as a stand-in.'],['3. Demo names and banks','OK to use the demo persona "Chidinma Okafor" and real Nigerian bank names (Access, GTBank, Kuda) as text only, with no bank logos? Or do you want fictional banks?'],['4. Captions','On-screen I show key phrases only, not full subtitles. Most 9:16 ads play muted, so I recommend also burning in full captions at the bottom. Yes or no?'],['5. Google Play link','The badge is the official one. Do you also want the Play Store URL or a QR code on the end card?'],['6. Exchange rates','I kept your app\'s NGN→USD rate (₦1,506). Should I use live rates for GBP, GHS, KES and ZAR, or keep these demo balances?']];
+document.getElementById('qs').innerHTML=Q.map(q=>`<div class="fact"><b>${q[0]}</b>${q[1]}</div>`).join('');
+}
+</script>
