@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>three.js showcase</title>
+<style>
+@font-face{font-family:Bric;src:url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+html,body{margin:0;background:#dce3e6;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Bric;transform-origin:0 0}
+canvas{display:block}
+.cap{position:absolute;left:112px;top:84px;overflow:hidden;font-weight:600;font-size:116px;line-height:1.2;letter-spacing:-.035em}
+.cap span,#tag span{display:block;will-change:transform}
+#tag{position:absolute;left:0;right:0;top:760px;text-align:center;overflow:hidden;font-weight:500;font-size:60px;line-height:1.3;letter-spacing:-.02em;color:#15181c}
+</style>
+<div id="stage"></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="scene.js"></script></html>
