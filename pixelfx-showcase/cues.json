@@ -1,0 +1,69 @@
+[
+ {
+  "t": 0.367,
+  "k": "hit",
+  "id": "moves/sword-combo",
+  "stop": 0.14
+ },
+ {
+  "t": 1.017,
+  "k": "hit",
+  "id": "moves/sword-combo",
+  "stop": 0.05
+ },
+ {
+  "t": 1.183,
+  "k": "hit",
+  "id": "moves/sword-combo",
+  "stop": 0.14
+ },
+ {
+  "t": 2.05,
+  "k": "hit",
+  "id": "moves/sword-combo",
+  "stop": 0.2
+ },
+ {
+  "t": 2.55,
+  "k": "pillar",
+  "n": 0
+ },
+ {
+  "t": 2.6,
+  "k": "wipe"
+ },
+ {
+  "t": 2.77,
+  "k": "pillar",
+  "n": 1
+ },
+ {
+  "t": 2.99,
+  "k": "pillar",
+  "n": 2
+ },
+ {
+  "t": 3.21,
+  "k": "pillar",
+  "n": 3
+ },
+ {
+  "t": 3.43,
+  "k": "pillar",
+  "n": 4
+ },
+ {
+  "t": 4.72,
+  "k": "wipe"
+ },
+ {
+  "t": 6.317,
+  "k": "hit",
+  "id": "moves/meteor-call",
+  "stop": 0.22
+ },
+ {
+  "t": 6.95,
+  "k": "wipe"
+ }
+]
