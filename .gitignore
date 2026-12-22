@@ -2,3 +2,4 @@ node_modules/
 .claude/skills/pixelfx/records/
 .claude/skills/opus-video-prompts/cache/
 __pycache__/
+dist/
