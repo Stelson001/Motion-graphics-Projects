@@ -35,9 +35,9 @@ createRoot(document.getElementById("root")).render(<App />);   // no StrictMode:
 window.ready = until(() => api).then(settled);
 window.renderAt = async t => {
   const target = Math.round(t * HZ);
-  if (target < done) { const next = api.run + 1; flushSync(() => restart()); await until(() => api.run === next); await settled(); }   // going back: replay from 0
+  if (target < done) { const next = api.run + 1; flushSync(() => restart()); await until(() => api.run === next); await settled(); api.state.clock.elapsedTime = 0; }   // going back: replay from 0
   while (done < target) { onTime?.(done / HZ, api.state); api.step(1 / HZ); done++; }
-  onTime?.(t, api.state); advance(t * 1000);
+  onTime?.(t, api.state); advance(t);
 };
 window.shot = async t => { await renderAt(t); return document.querySelector("canvas").toDataURL("image/jpeg", .95).slice(23); };
 window.DURATION = DURATION;

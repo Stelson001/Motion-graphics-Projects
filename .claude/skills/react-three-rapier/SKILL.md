@@ -42,4 +42,5 @@ Use plain `<Physics>` inside `<Canvas>` and `<Suspense>`; it steps itself. Honou
 - Prefer `cuboid`, `ball` or `hull` colliders. `trimesh` is hollow and unreliable on moving bodies.
 - Give fast or small bodies `ccd`, or they pass through thin walls. Make floors thick `CuboidCollider`s.
 - Keep sizes roughly 0.1-10 units, as if in metres. Add `debug` to `<Physics>` to see the colliders.
+- Glow, grain, depth of field and colour: `react-three-postprocessing`.
 - Many copies of one shape: `InstancedRigidBodies`.
