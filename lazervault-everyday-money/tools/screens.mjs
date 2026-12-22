@@ -13,10 +13,11 @@ const jobs={
  data:{src:P+'b2_data_crypto.png',ops:[{r:[196,272,180,42]},{x:201,y:293,t:'08030000000',f:'400 23.5px Inter',c:W,ls:.6},{r:[500,669,160,32]},R(655,685,'08030000000')]},
  electricity:{src:P+'b3_electricity_crypto.png',ops:[{r:[90,186,220,18]},{x:92,y:190,t:'ADAEZE OKAFOR',f:'600 20px Inter',c:W,clip:[0,186,720,40]},{r:[190,624,200,42]},{x:194,y:645,t:'08030000000',f:'400 23.5px Inter',c:W,ls:.6},{r:[470,757,196,32]},R(662,773,'ADAEZE OKAFOR'),{r:[400,850,266,32]},R(662,866,'45000000000 · postpaid'),
    {copyRow:[0,1330,1540,1300]},{x:76,y:1357,t:'Pay with',f:'400 21px Inter',c:W},{pill:[168,1343,138,28],bg:'#261a4d',t:'Crypto available',f:'600 14.5px Inter',c:'#a78bfa'},{wallet:[30,1345]},{pill:[540,1334,146,54],bg:'#1b1033',bd:'#4a2a8a',t:'USDT  ⌄',f:'600 20px Inter',c:W,ic:'usdt'},{btn:[34,1424,652,92],t:'Pay ₦1,000'}]},
- home:{src:P+'naira_home_patched_Adaeze.png',ops:[]},
+ home:{src:P+'naira_home_patched_Adaeze.png',ops:[{r:[78,288,240,62]},{x:85,y:317,t:'₦186,450.00',f:'500 42px Roboto',c:'#fff'}]},
+ homelow:{src:P+'naira_home_patched_Adaeze.png',ops:[{r:[78,288,240,62]},{x:85,y:317,t:'₦45.60',f:'500 42px Roboto',c:'#fff'}]},
  crypto:{src:P+'c1_crypto_home_funded.png',ops:[]},
- amount:{src:P+'t1_transfer_amount.png',ops:[]},
- paywith:{src:P+'t2_pay_with.png',ops:[]},
+ amount:{src:P+'t1_transfer_amount.png',ops:[{r:[600,770,92,28]},R(685,783,'₦186,450.00',{f:'500 17px Roboto',c:'#4b5563'})]},
+ paywith:{src:P+'t2_pay_with.png',ops:[{r:[540,524,76,34]},R(607,539,'₦186,450',{f:'600 20px Roboto',c:'#8b8b93'}),{r:[134,542,160,28]},{x:136,y:555,t:'Available balance',f:'400 17px Roboto',c:'#a7a7af'}]},
  review:{src:P+'t3_review.png',ops:[]},
  pin:{src:P+'t4_pin.png',ops:[]},
  success:{src:P+'t5_transfer_success.png',ops:[]},
@@ -27,7 +28,7 @@ const jobs={
    {r:[470,306,156,46]},{pill:[466,310,158,38],bg:'#1d1038',t:'Max: 350.00',f:'600 15.5px Inter',c:'#a78bfa'},
    {r:[90,362,330,84]},{ic:'usdt',at:[98,370,68]},{x:188,y:404,t:'USDT',f:'600 27px Inter',c:W},{x:274,y:400,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,404,'100.00',{f:'600 34px Inter'}),
    {r:[90,678,330,84]},{ic:'btc',at:[98,686,68]},{x:188,y:720,t:'BTC',f:'600 27px Inter',c:W},{x:252,y:716,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,720,'≈ 0.002125',{f:'600 34px Inter'}),
-   {r:[560,1186,106,42]},R(660,1206,'₦0.00',{f:'600 22px Inter'})]},
+   {r:[500,1186,166,42]},R(660,1206,'₦186,450.00',{f:'600 22px Inter'})]},
  alert:{src:null,ops:[]},
 };
 const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:720,height:1612}});
