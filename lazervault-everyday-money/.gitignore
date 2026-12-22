@@ -3,3 +3,5 @@ out/
 public/photo/*.bak
 review/
 public/photo/s*.jpg
+public/clip/
+public/audio/

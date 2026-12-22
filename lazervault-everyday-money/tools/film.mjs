@@ -1,0 +1,10 @@
+// node tools/film.mjs stills <outDir> <sec> [sec ...]          film frames as JPEG, for checking
+// node tools/film.mjs chunk <out.mp4> <firstFrame> <lastFrame>  one silent, high quality chunk of the film
+import {bundle} from '@remotion/bundler'; import {selectComposition, renderStill, renderMedia, openBrowser} from '@remotion/renderer'; import path from 'path'; import fs from 'fs';
+const [mode, out, ...rest] = process.argv.slice(2); const chromiumOptions = {gl: 'swangle', enableMultiProcessOnLinux: true}, browserExecutable = process.env.CHROME || '/opt/pw-browsers/chromium';
+const serveUrl = process.env.BUNDLE && fs.existsSync(process.env.BUNDLE) ? process.env.BUNDLE : await bundle({entryPoint: path.resolve('src/index.ts'), outDir: process.env.BUNDLE});
+const puppeteerInstance = await openBrowser('chrome', {browserExecutable, chromiumOptions, chromeMode: 'chrome-for-testing'}); const base = {serveUrl, puppeteerInstance, timeoutInMilliseconds: 300000, chromiumOptions, onBrowserLog: (l) => l.type === 'error' && console.log(l.text.slice(0, 500))};
+const composition = await selectComposition({...base, id: 'Film'});
+if (mode === 'stills') { fs.mkdirSync(out, {recursive: true}); const q = [...rest]; const work = async () => { for (let s; (s = q.shift());) { const a = Date.now(); try { await renderStill({...base, composition, frame: Math.round(+s * 30), output: `${out}/${(+s).toFixed(2).padStart(5, '0')}.jpg`, imageFormat: 'jpeg', jpegQuality: 88}); console.log(s, ((Date.now() - a) / 1000).toFixed(1) + 's'); } catch (e) { console.log('FAIL', s, String(e).slice(0, 400)); } } }; await Promise.all([work(), work(), work()]); }
+else { const a = Date.now(); await renderMedia({...base, composition, codec: 'h264', outputLocation: out, frameRange: [+rest[0], +rest[1]], crf: 14, x264Preset: 'medium', pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'jpeg', jpegQuality: 96, concurrency: +(process.env.C || 4), muted: true, offthreadVideoCacheSizeInBytes: 1.5e9}); console.log(out, ((Date.now() - a) / 1000).toFixed(0) + 's'); }
+await puppeteerInstance.close({silent: true}); process.exit(0);

@@ -53,9 +53,9 @@ export type Bg = {t?: number; glow?: [number, number, number, number]; kick?: [n
 /** Living fluid gradient. glow and kick are [x, y, radius, strength] with y measured from the bottom. */
 export const backdrop = (o: Bg) => {
   const m = new THREE.ShaderMaterial({depthTest: false, depthWrite: false, toneMapped: false,
-    uniforms: {t: {value: o.t ?? 0}, g: {value: new THREE.Vector4(...(o.glow ?? [0.5, 0.45, 0.42, 1]))}, k: {value: new THREE.Vector4(...(o.kick ?? [0.85, 0.12, 0.3, 0.7]))}, li: {value: o.light ?? 0}, fo: {value: o.folds ?? 1}, sc: {value: o.scale ?? 1}, an: {value: o.angle ?? 0.5}},
+    uniforms: {t: {value: o.t ?? 0}, g: {value: new THREE.Vector4(...(o.glow ?? [0.5, 0.45, 0.42, 1]))}, k: {value: new THREE.Vector4(...(o.kick ?? [0.85, 0.12, 0.3, 0.7]))}, li: {value: o.light ?? 0}, fo: {value: o.folds ?? 1}, sc: {value: o.scale ?? 1}, an: {value: o.angle ?? 0.5}, ho: {value: 0}},
     vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy*2.,1.,1.);}`,
-    fragmentShader: `varying vec2 v;uniform float t,li,fo,sc,an;uniform vec4 g,k;${NOISE}
+    fragmentShader: `varying vec2 v;uniform float t,li,fo,sc,an,ho;uniform vec4 g,k;${NOISE}
     vec3 s2l(vec3 c){return pow(c,vec3(2.2));}
     void main(){vec2 p=vec2(v.x,v.y*1.7778);float T=t*.35;
       vec2 r2=mat2(cos(an),-sin(an),sin(an),cos(an))*p*vec2(.75,1.55)*sc;
@@ -70,9 +70,9 @@ export const backdrop = (o: Bg) => {
       c+=ora*k.w*dk*(.16+.95*ridge*fo+.6*crease*fo);
       c*=mix(1.,.62,smoothstep(.55,1.15,length((v-.5)*vec2(1.,1.25))*1.55));
       vec3 L=mix(vec3(.93,.915,.985),vec3(.80,.755,.965),smoothstep(.25,.95,n));L-=vec3(.22,.27,.06)*ridge*fo*.55;L+=vec3(.05)*crease;L=mix(L,vec3(.985,.98,1.),dg*g.w*.8);L=mix(L,vec3(1.,.80,.62),dk*k.w*.55*(.4+ridge));
-      c=mix(c,s2l(clamp(L,0.,1.)),li);
+      float le=li>0.&&li<1.?smoothstep((1.-li)*2.0-.45,(1.-li)*2.0,length(p-vec2(.5,.75))):li;c=mix(c,s2l(clamp(L,0.,1.)),le);
       c+=(h21(gl_FragCoord.xy+.37)-.5)/255.*1.5*(.02+sqrt(max(c,0.)));
-      gl_FragColor=vec4(c,1.);
+      gl_FragColor=vec4(c,ho>0.?smoothstep(ho-.10,ho+.02,length(p-vec2(.5,.62))):1.);
       #include <colorspace_fragment>
     }`});
   const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); q.frustumCulled = false; q.renderOrder = -100; return q;
@@ -99,7 +99,7 @@ export const phone = ({screen, tint = '#a59bb8', sheen = 1, bright = 1}: PhoneOp
   chamfer.position.z = d / 2 - 0.005; g.add(chamfer);
   const glass = new THREE.Mesh(new THREE.ExtrudeGeometry(roundRect(w - 0.3, h - 0.3, r - 0.15), {depth: 0.02, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4}), mat({color: '#030306', roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.4}));
   glass.position.z = d / 2 - 0.01; g.add(glass);
-  screen.colorSpace = THREE.SRGBColorSpace; screen.anisotropy = 16;
+  screen.colorSpace = THREE.SRGBColorSpace; screen.anisotropy = 8;
   const disp = new THREE.Mesh(planarUV(new THREE.ShapeGeometry(roundRect(SCREEN.w, SCREEN.h, SCREEN.r)), SCREEN.w, SCREEN.h), new THREE.MeshBasicMaterial({map: screen, toneMapped: false, color: new THREE.Color(bright, bright, bright)}));
   disp.position.z = d / 2 + 0.046; g.add(disp);
   const hole = new THREE.Mesh(new THREE.CircleGeometry(0.17, 48), new THREE.MeshBasicMaterial({color: '#000'})); hole.position.set(0, SCREEN.h / 2 - 0.36, d / 2 + 0.05); g.add(hole);
@@ -191,7 +191,7 @@ export const ribbon = (pts: [number, number, number][], o: {w?: number; th?: num
 export type Draw = (x: CanvasRenderingContext2D, w: number, h: number) => void;
 /** A UI component lifted off the glass: a real slab in the same light as the phone. w and h in world units, 200 px per unit. */
 export const slab = (w: number, h: number, r: number, draw: Draw, o: {edge?: string; depth?: number; shadow?: number; gloss?: number; px?: number} = {}) => {
-  const {edge = '#7c4dff', depth = 0.14, shadow = 0.55, gloss = 0.5, px = 220} = o; const g = new THREE.Group(); const c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px); const x = c.getContext('2d')!; x.scale(px / 100, px / 100); draw(x, w * 100, h * 100);
+  const {edge = '#7c4dff', depth = 0.14, shadow = 0.55, gloss = 0.5, px = 220} = o; const g = new THREE.Group(); const c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px); const x = c.getContext('2d')!; x.scale(px / 100, px / 100); draw(x, w * 100, h * 100); g.userData.redraw = (d: Draw) => { x.clearRect(0, 0, w * 100, h * 100); d(x, w * 100, h * 100); tx.needsUpdate = true; };
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16; const b = 0.04;
   const body = new THREE.Mesh(new THREE.ExtrudeGeometry(roundRect(w - 0.02, h - 0.02, r, 2.4), {depth, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 6}), mat({color: edge, metalness: 0.2, roughness: 0.18, clearcoat: 1, emissive: edge, emissiveIntensity: 0.12})); body.position.z = -depth - b; g.add(body);
   const face = new THREE.Mesh(planarUV(new THREE.ShapeGeometry(roundRect(w, h, r, 2.4)), w, h), new THREE.MeshBasicMaterial({map: tx, toneMapped: false})); face.position.z = 0.004; g.add(face);

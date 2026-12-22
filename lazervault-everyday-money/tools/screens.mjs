@@ -17,6 +17,7 @@ const jobs={
  // One wallet all through the film: 350 USDT, then every payment and swap takes its cost off (350 - 33.2226 transfer - 2.2758 bills = 314.5016 before the swap; - 100 swap - 2.99 cafe = 211.5116 USDT + 0.002125 BTC at the end).
  crypto:{src:P+'c1_crypto_home_funded.png',ops:[{r:[56,274,300,62]},{x:62,y:303,t:'₦526,750.00',f:'500 42px Roboto',c:'#fff'},{r:[92,428,30,32]},{x:95,y:444,t:'1',f:'600 21px Inter',c:W}]},
  cryptoend:{src:P+'c1_crypto_home_funded.png',ops:[{r:[56,274,300,62]},{x:62,y:303,t:'₦468,805.18',f:'500 42px Roboto',c:'#fff'},{r:[92,428,30,32]},{x:95,y:444,t:'2',f:'600 21px Inter',c:W}]},
+ cryptomid:{src:P+'c1_crypto_home_funded.png',ops:[{r:[56,274,300,62]},{x:62,y:303,t:'₦473,324.91',f:'500 42px Roboto',c:'#fff'},{r:[92,428,30,32]},{x:95,y:444,t:'1',f:'600 21px Inter',c:W}]},
  amount:{src:P+'t1_transfer_amount.png',ops:[{r:[600,770,92,28]},R(685,783,'₦45.60',{f:'500 17px Roboto',c:'#4b5563'})]},
  review:{src:P+'t3_review.png',ops:[]},
  pin:{src:P+'t4_pin.png',ops:[]},

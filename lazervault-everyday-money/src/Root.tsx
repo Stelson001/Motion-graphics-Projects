@@ -1,2 +1,2 @@
-import React from 'react'; import {Still} from 'remotion'; import {FRAMES} from './frames';
-export const Root: React.FC = () => <>{Object.entries(FRAMES).map(([id, F]) => <Still key={id} id={id} component={F} width={1080} height={1920} />)}</>;
+import React from 'react'; import {Composition, Still} from 'remotion'; import {FRAMES} from './frames'; import {DURATION, Film, } from './film/Film';
+export const Root: React.FC = () => <><Composition id="Film" component={Film} width={1080} height={1920} fps={30} durationInFrames={DURATION} defaultProps={{sound: false}} />{Object.entries(FRAMES).map(([id, F]) => <Still key={id} id={id} component={F} width={1080} height={1920} />)}</>;
