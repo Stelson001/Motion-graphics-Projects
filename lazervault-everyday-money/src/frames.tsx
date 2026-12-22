@@ -30,6 +30,17 @@ const tile = (w: 'Buy' | 'Sell' | 'Hold'): K.Draw => (x, W, H) => {
 };
 /** The lit slot of the S07 wheel, where "Use it." locks in. */
 const slot: K.Draw = (x, w, h) => { fillG(x, w, h, '#33207a', '#12062e'); const g = x.createRadialGradient(w / 2, h * 1.1, 0, w / 2, h * 1.1, w * 0.6); g.addColorStop(0, 'rgba(255,122,0,.34)'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(214,196,255,.5)'; x.lineWidth = 3; x.beginPath(); x.roundRect(4, 4, w - 8, h - 8, 66); x.stroke(); };
+/** S14: one payment, both currencies. */
+const paidRow = (k: 'send' | 'phone' | 'bolt' | 'cup', name: string, naira: string, usdt: string): K.Draw => (x, w, h) => {
+  fillG(x, w, h, '#33207a', '#14082f'); x.fillStyle = '#6A2CF0'; rr(x, 34, h / 2 - 48, 96, 96, 30); x.fill();
+  x.save(); x.translate(82, h / 2); x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.beginPath();
+  if (k === 'send') { x.moveTo(-24, -20); x.lineTo(26, 0); x.lineTo(-24, 20); x.lineTo(-16, 0); x.closePath(); x.fill(); }
+  else if (k === 'phone') { x.roundRect(-15, -26, 30, 52, 8); x.moveTo(-5, 15); x.lineTo(5, 15); x.stroke(); }
+  else if (k === 'bolt') { x.moveTo(5, -28); x.lineTo(-18, 5); x.lineTo(-2, 5); x.lineTo(-6, 28); x.lineTo(18, -6); x.lineTo(2, -6); x.closePath(); x.fill(); }
+  else { x.moveTo(-22, -14); x.lineTo(14, -14); x.lineTo(14, 6); x.arc(0, 6, 14, 0, Math.PI / 2); x.lineTo(-8, 20); x.arc(-8, 6, 14, Math.PI / 2, Math.PI); x.closePath(); x.moveTo(15, -8); x.arc(16, 0, 9, -1.4, 1.4); x.stroke(); }
+  x.restore(); txt(x, name, 156, h * 0.31, '500 32px Roboto', '#cdbfff'); txt(x, naira, 153, h * 0.66, '900 60px Roboto', '#fff', 'left', -2);
+  txt(x, '−' + usdt, w - 36, h * 0.67, '700 32px Roboto', '#7fe3c1', 'right', -0.5); glyph(x, 'usdt', w - 36 - x.measureText('−' + usdt).width - 26, h * 0.66, 17);
+};
 const alertCard: K.Draw = (x, w, h) => { fillG(x, w, h, '#ffffff', '#eef7f4'); x.fillStyle = C.green; rr(x, 40, h / 2 - 62, 124, 124, 36); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 13; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(74, h / 2 + 2); x.lineTo(94, h / 2 + 22); x.lineTo(132, h / 2 - 22); x.stroke(); txt(x, 'Credit alert', 196, h / 2 - 56, '500 32px Roboto', '#56606f'); txt(x, '+₦50,000.00', 192, h / 2 + 4, '900 78px Roboto', C.ink, 'left', -2); txt(x, 'From Adaeze Okafor', 196, h / 2 + 66, '400 31px Roboto', '#56606f'); };
 
 
@@ -46,8 +57,8 @@ export const FRAMES: Record<string, React.FC> = {
     <Card x={36} y={1075} w={440} rot="rotateY(16deg) rotateX(3deg) rotateZ(-2deg)"><div style={{fontSize: 32, color: '#b9a8ec', fontWeight: 500}}>Crypto wallet</div><div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 14}}><Coin k="usdt" s={62} /><span style={{fontSize: 64, fontWeight: 700, letterSpacing: -2}}>350 USDT</span></div><div style={{fontSize: 34, color: '#7fe3c1', marginTop: 10, fontWeight: 500}}>≈ ₦526,750</div></Card>
     <Card x={500} y={1310} w={530} tone="violet" rot="rotateY(-14deg) rotateX(5deg) rotateZ(2deg)"><div style={{fontSize: 34, color: '#dccfff', fontWeight: 500}}>Naira balance</div><div style={{fontSize: 138, fontWeight: 900, letterSpacing: -5, lineHeight: 1.08}}>₦45.60</div></Card></Fill>,
 
-  F01B: () => <Fill><Stage down={240} ui={['homelow']} fov={30} bg={{t: 3, glow: [0.62, 0.5, 0.5, 1.15], kick: [0.05, 0.1, 0.4, 1], angle: 0.7}} build={({scene, ui, look}) => {
-      look([-7.5, -5.5, 23], [0.35, 1.0, 0], -0.1); const p = K.phone({screen: ui.homelow}); scene.add(put(p, [0, -2.6, 0], [-0.12, 0.1, 0]));
+  F01B: () => <Fill><Stage down={240} ui={['home']} fov={30} bg={{t: 3, glow: [0.62, 0.5, 0.5, 1.15], kick: [0.05, 0.1, 0.4, 1], angle: 0.7}} build={({scene, ui, look}) => {
+      look([-7.5, -5.5, 23], [0.35, 1.0, 0], -0.1); const p = K.phone({screen: ui.home}); scene.add(put(p, [0, -2.6, 0], [-0.12, 0.1, 0]));
       const c = K.slab(6.7, 2.75, 0.55, balance, {gloss: 0.7}); scene.add(put(c, [0.15, 1.55, 2.3], [-0.1, 0.12, 0.02]));
       scene.add(put(K.coin('usdt'), [3.9, 5.1, -2.2], [0.35, -0.65, 0.25], 1.9)); }} />
     <Fore blur={13} build={({scene, look}) => { look([0, 0, 24], [0, 0, 0]); scene.add(put(K.coin('btc'), [-2.55, -4.4, 4], [0.5, 0.75, -0.3], 1.75)); }} />
@@ -147,9 +158,13 @@ export const FRAMES: Record<string, React.FC> = {
       look([0, -2.5, 31], [0, 0.2, 0]); scene.add(put(K.phone({screen: ui.crypto}), [2.1, -1.6, -2.4], [0.02, Math.PI - 0.5, -0.14], 0.98)); scene.add(put(K.phone({screen: ui.home}), [-1.55, -4.6, 1.8], [-0.12, 0.34, 0.07], 0.92)); }} />
     <Head y={226} size={112}>Access. Manage.<br /><A>Spend.</A></Head></Fill>,
 
-  F14: () => <Fill><Stage bg={{t: 50, glow: [0.5, 0.62, 0.42, 1.5], kick: [0.9, 0.06, 0.42, 1.1], angle: 0.25}} build={({scene, look}) => {
-      look([0, 0, 34], [0, 0, 0]); scene.add(K.ribbon([[-9, -7.2, 0], [-4.5, -7.6, 1], [-0.5, -9.0, 2], [3.6, -7.4, 0], [9, -3.6, -4]], {w: 2.8, twist: (u) => 0.3 + Math.sin(u * 4.5) * 0.9, from: '#4b1fe0', mid: '#a23bb0', to: '#ff7a00'})); }} />
-    <Mark y={400} s={400} word={140} />
-    <Head y={1005} size={66} lh={1.14}>Where your Naira and crypto<br /><A>move as one.</A></Head>
-    <PlayBadge y={1235} /><div style={{position: 'absolute', left: 0, right: 0, top: 1420, textAlign: 'center', font: '400 31px Roboto', color: '#cfc4f2'}}>Accounts issued by Nomba MFB</div></Fill>,
+  F14: () => <Fill><Stage down={120} ui={['cryptoend']} fov={30} bg={{t: 50, glow: [0.42, 0.5, 0.5, 1.3], kick: [0.95, 0.7, 0.42, 1.1], angle: 1.9}} build={({scene, ui, look}) => {
+      look([-5.5, -5, 25], [0.1, 0.5, 0], -0.05); scene.add(put(K.phone({screen: ui.cryptoend}), [0.35, -3.1, 0], [-0.14, 0.1, 0.02]));
+      ([['send', 'Sent to Tunde', '₦50,000', '33.2226', -0.35, -0.4, 1.6], ['phone', 'Airtime', '₦2,000', '1.3289', 0.15, -1.9, 2.1], ['cup', 'Palmview Café', '₦4,500', '2.9900', -0.25, -3.4, 2.6]] as const).forEach(([k, n, a, u, x, y, z]) => scene.add(put(K.slab(6.0, 1.36, 0.42, paidRow(k, n, a, u), {gloss: 0.35, edge: '#8b5cff'}), [x, y, z], [-0.1, 0.12, 0.015]))); }} />
+    <Head y={226} size={104}>Naira and crypto<br />move as <A>one.</A></Head></Fill>,
+
+  F15: () => <Fill g={0.05}><Stage mood="light" bg={{t: 9, light: 1, glow: [0.5, 0.64, 0.4, 1.2], kick: [0.92, 0.08, 0.42, 1], angle: 0.6, folds: 0.7}} bloom={0} build={({look}) => { look([0, 0, 34], [0, 0, 0]); }} />
+    <Mark y={330} s={430} word={142} dark />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 985, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, letterSpacing: '-0.04em', color: '#3b2391', fontSize: 62, lineHeight: 1.12}}>Finance that knows and<div style={{fontSize: 106, lineHeight: 1.08}}><A dark>understands you.</A></div></div>
+    <PlayBadge y={1255} w={520} /></Fill>,
 };
