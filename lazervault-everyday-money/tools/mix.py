@@ -93,9 +93,11 @@ for t, name, g, pan, rate in CUES:
         if rate != 1: x = np.arange(0, len(y) - 1, rate); y = np.stack([np.interp(x, np.arange(len(y)), y[:, c]) for c in (0, 1)], 1).astype(np.float32)
         cache[name, rate] = y
     y = cache[name, rate]; i = int(round((t - s['sync']['at'] / rate) * SR)); a = max(0, -i); i = max(0, i); y = y[a:a + N - i]
-    under = s['under_voiceover_db'] * 0.6 * float(duck[min(N - 1, int(t * SR))]); k = 10 ** ((g + under) / 20)
+    under = s['under_voiceover_db'] * 1.0 * float(duck[min(N - 1, int(t * SR))]); k = 10 ** ((g + under) / 20)
     fx[i:i + len(y), 0] += y[:, 0] * k * min(1, 1 - pan * .8); fx[i:i + len(y), 1] += y[:, 1] * k * min(1, 1 + pan * .8)
-FX = 10 ** (float(os.environ.get('FX_DB', 3.5)) / 20); tail = np.clip((DUR - np.arange(N) / SR) / .12, 0, 1)[:, None]; fx *= FX * tail
+FX = 10 ** (float(os.environ.get('FX_DB', -3.5)) / 20); tail = np.clip((DUR - np.arange(N) / SR) / .12, 0, 1)[:, None]; fx *= FX * tail
+# no single effect may crowd the voice: while she speaks, any 50 ms of effects stays at least 12 dB under her speaking level
+e = np.sqrt(np.convolve((fx ** 2).mean(1), np.ones(2400) / 2400, 'same')); cap = 0.13 * 10 ** (-12 / 20); k = np.where(duck > .3, np.minimum(1, cap / np.maximum(e, 1e-6)), 1); fx *= np.convolve(np.minimum(k, 1), np.ones(960) / 960, 'same')[:, None].astype(np.float32)
 
 def write(x, name, *af): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', *af, '-ar', str(SR), '-c:a', 'pcm_s24le', os.path.join(OUT, name)], input=x.astype('<f4').tobytes(), check=True)
 def measure(name): r = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(OUT, name), '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr; r = r[r.rfind('Summary'):]; return float(r.split('I:')[1].split('LUFS')[0]), float(r.split('Peak:')[1].split('dBFS')[0])
