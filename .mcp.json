@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": ["--python", "3.13", "mcp-for-blender@2.7.0"],
+      "env": { "DISABLE_TELEMETRY": "true" }
+    }
+  }
+}
