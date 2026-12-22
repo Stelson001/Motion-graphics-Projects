@@ -50,6 +50,8 @@ The browser flag is for cloud sessions; leave it off on the user's computer. Mea
 - Rendering many at once made a few time out while loading. Rerun those one at a time.
 - **Fonts:** shots were tuned with Mac fonts. On Linux they fall back to Inter and similar, so spacing differs and a few shots with measured
   letter positions (`letter-drop-physics`, `letterform-zoom`) need a look. For a real film, use the product's own font files.
+- **Sound search** needs `freesound.org` and `cdn.freesound.org`. The cloud session this was set up in blocks them, so live search is untested.
+  If blocked, ask the user to allow both hosts, or make simple sounds in code.
 - `npm audit` lists known issues in the pinned build tools. Use them for rendering, not on a public server.
 
 ## Rights
