@@ -146,6 +146,15 @@ export const coin = (k: 'usdt' | 'btc' | 'eth' | 'usdc') => {
   return g;
 };
 
+/** Padlock in the kit's violet and titanium. `shackle` slides on y: 0 is shut, 0.9 is open. */
+export const padlock = () => {
+  const g = new THREE.Group(), shackle = new THREE.Group(); const metal = mat({color: '#c9c0dc', metalness: 1, roughness: 0.2, envMapIntensity: 1.5});
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(roundRect(4.7, 4.1, 0.95), {depth: 1.1, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.18, bevelSegments: 10}), mat({color: '#5a2fd0', metalness: 0.55, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.12, emissive: '#4a1fd0', emissiveIntensity: 0.18})); body.position.z = -0.55; g.add(body);
+  const pts: THREE.Vector3[] = [new THREE.Vector3(-1.4, -1.6, 0), new THREE.Vector3(-1.4, 0.2, 0), new THREE.Vector3(-1.4, 1.2, 0)]; for (let i = 1; i < 16; i++) { const a = Math.PI - (i / 16) * Math.PI; pts.push(new THREE.Vector3(1.4 * Math.cos(a), 1.3 + 1.4 * Math.sin(a), 0)); } pts.push(new THREE.Vector3(1.4, 1.2, 0), new THREE.Vector3(1.4, 0.2, 0), new THREE.Vector3(1.4, -1.6, 0));
+  const bar = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 160, 0.4, 32), metal); shackle.add(bar); shackle.position.y = 2; g.add(shackle);
+  return {g, shackle};
+};
+
 /** ₦ outline with rounded joins, as one solid so glass refracts cleanly. */
 const nairaShapes = () => {
   const S = 1000, P = (a: number[][]) => a.map(([X, Y]) => ({X: Math.round(X * S), Y: Math.round(Y * S)}));
@@ -158,8 +167,9 @@ const nairaShapes = () => {
   const outer = sol.filter((p: any) => (ClipperLib as any).Clipper.Orientation(p)), holes = sol.filter((p: any) => !(ClipperLib as any).Clipper.Orientation(p)); const v = (p: any) => p.map((q: any) => new THREE.Vector2(q.X / S, q.Y / S));
   return outer.map((p: any) => { const s = new THREE.Shape(v(p)); for (const h of holes) if ((ClipperLib as any).Clipper.PointInPolygon(h[0], p) !== 0) s.holes.push(new THREE.Path(v(h))); return s; });
 };
-export const naira = (style: 'glass' | 'deep' = 'glass') => {
+export const naira = (style: 'glass' | 'deep' | 'pearl' = 'glass') => {
   const geo = new THREE.ExtrudeGeometry(nairaShapes(), {depth: 1.1, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.13, bevelOffset: -0.1, bevelSegments: 12, curveSegments: 1}); geo.translate(0, 0, -0.55);
+  if (style === 'pearl') { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat({color: '#e9deff', metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.5, iridescenceIOR: 1.35, envMapIntensity: 1.2, emissive: '#8f63ff', emissiveIntensity: 0.12}))); return g; }
   const deep = style === 'deep';
   const m = mat({color: '#ffffff', transmission: 1, thickness: 1.5, ior: 1.42, roughness: 0.13, attenuationColor: new THREE.Color(deep ? '#a56bff' : '#ead8ff'), attenuationDistance: deep ? 2.2 : 5, dispersion: 4, clearcoat: 1, clearcoatRoughness: 0.03, iridescence: 0.6, iridescenceIOR: 1.35, envMapIntensity: 1.5, emissive: '#b48bff', emissiveIntensity: deep ? 0.1 : 0.24});
   // light gathers in the edges of thick glass and leaves the faces clear

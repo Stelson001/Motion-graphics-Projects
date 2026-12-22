@@ -14,7 +14,7 @@ let shared: {r: THREE.WebGLRenderer; envs: Record<string, THREE.Texture>} | null
 const gpu = () => { if (shared) return shared; const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = THREE.NeutralToneMapping; r.setClearColor(0, 0);
   return (shared = {r, envs: {violet: K.studio(r, 'violet'), light: K.studio(r, 'light'), neutral: K.studio(r, 'neutral')}}); };
 const images: Record<string, Promise<HTMLImageElement>> = {}, textures: Record<string, THREE.Texture> = {};
-const image = (n: string) => (images[n] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('ui ' + n)); i.src = staticFile(`ui/${n}.png`); }));
+const image = (n: string) => (images[n] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('ui ' + n)); i.src = staticFile(n.includes('/') ? n : `ui/${n}.png`); }));
 const texture = (n: string, i: HTMLImageElement) => (textures[n] ??= Object.assign(new THREE.Texture(i), {needsUpdate: true, colorSpace: THREE.SRGBColorSpace}));
 const each = (o: THREE.Object3D, neutral: boolean, f: (m: THREE.MeshPhysicalMaterial, neutral: boolean) => void) => { const n = neutral || !!o.userData.neutral; if (o instanceof THREE.Mesh && o.material instanceof THREE.MeshPhysicalMaterial) f(o.material, n); o.children.forEach((c) => each(c, n, f)); };
 
