@@ -163,8 +163,10 @@ export const FRAMES: Record<string, React.FC> = {
       ([['send', 'Sent to Tunde', '₦50,000', '33.2226', -0.35, -0.4, 1.6], ['phone', 'Airtime', '₦2,000', '1.3289', 0.15, -1.9, 2.1], ['cup', 'Palmview Café', '₦4,500', '2.9900', -0.25, -3.4, 2.6]] as const).forEach(([k, n, a, u, x, y, z]) => scene.add(put(K.slab(6.0, 1.36, 0.42, paidRow(k, n, a, u), {gloss: 0.35, edge: '#8b5cff'}), [x, y, z], [-0.1, 0.12, 0.015]))); }} />
     <Head y={226} size={104}>Naira and crypto<br />move as <A>one.</A></Head></Fill>,
 
-  F15: () => <Fill g={0.05}><Stage mood="light" bg={{t: 9, light: 1, glow: [0.5, 0.64, 0.4, 1.2], kick: [0.92, 0.08, 0.42, 1], angle: 0.6, folds: 0.7}} bloom={0} build={({look}) => { look([0, 0, 34], [0, 0, 0]); }} />
-    <Mark y={330} s={430} word={142} dark />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 985, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, letterSpacing: '-0.04em', color: '#3b2391', fontSize: 62, lineHeight: 1.12}}>Finance that knows and<div style={{fontSize: 106, lineHeight: 1.08}}><A dark>understands you.</A></div></div>
-    <PlayBadge y={1255} w={520} /></Fill>,
+  F15: () => <Fill g={0.04}><AbsoluteFill style={{background: 'radial-gradient(58% 34% at 50% 24%, rgba(150,112,255,.50), rgba(150,112,255,.16) 58%, transparent 100%), radial-gradient(62% 36% at 104% 84%, rgba(255,166,96,.50), transparent 100%), radial-gradient(60% 34% at -6% 74%, rgba(176,146,255,.46), transparent 100%), linear-gradient(180deg,#fbfaff 0%,#f3eeff 48%,#fdf6f1 100%)'}} />
+    <Stage mood="light" ui={['cryptoend', 'swapend']} fov={26} bloom={0} build={({scene, ui, look}) => { look([0, 0, 40], [0, 0, 0]);
+      scene.add(put(K.phone({screen: ui.cryptoend}), [-2.2, -8.55, 0], [-0.08, 0.16, 0.19], 0.64)); scene.add(put(K.phone({screen: ui.swapend}), [2.2, -8.55, 0], [-0.08, -0.16, -0.19], 0.64)); }} />
+    <Mark y={222} s={372} word={136} dark />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 800, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, letterSpacing: '-0.04em', color: C.deep, fontSize: 64, lineHeight: 1.12}}>Finance that knows and<div style={{fontSize: 104, lineHeight: 1.08}}><A dark>understands you.</A></div></div>
+    <PlayBadge y={1048} w={490} /></Fill>,
 };

@@ -29,6 +29,11 @@ const jobs={
    {r:[90,362,330,84]},{ic:'usdt',at:[98,370,68]},{x:188,y:404,t:'USDT',f:'600 27px Inter',c:W},{x:274,y:400,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,404,'100.00',{f:'600 34px Inter'}),
    {r:[90,678,330,84]},{ic:'btc',at:[98,686,68]},{x:188,y:720,t:'BTC',f:'600 27px Inter',c:W},{x:252,y:716,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,720,'≈ 0.002125',{f:'600 34px Inter'}),
    {r:[500,1186,166,42]},R(660,1206,'₦45.60',{f:'600 22px Inter'})]},
+ swapend:{src:A+'LV142.jpg',ops:[{r:[0,8,720,60]},{lighten:P+'b1_airtime_crypto.png',h:66},
+   {r:[470,306,156,46]},{pill:[466,310,158,38],bg:'#1d1038',t:'Max: 211.51',f:'600 15.5px Inter',c:'#a78bfa'},
+   {r:[90,362,330,84]},{ic:'usdt',at:[98,370,68]},{x:188,y:404,t:'USDT',f:'600 27px Inter',c:W},{x:274,y:400,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,404,'100.00',{f:'600 34px Inter'}),
+   {r:[90,678,330,84]},{ic:'btc',at:[98,686,68]},{x:188,y:720,t:'BTC',f:'600 27px Inter',c:W},{x:252,y:716,t:'⌄',f:'600 24px Inter',c:'#a78bfa'},R(622,720,'≈ 0.002125',{f:'600 34px Inter'}),
+   {r:[500,1186,166,42]},R(660,1206,'₦45.60',{f:'600 22px Inter'})]},
  alert:{src:null,ops:[]},
 };
 const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:720,height:1612}});
